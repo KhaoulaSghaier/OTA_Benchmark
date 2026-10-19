@@ -1,0 +1,4 @@
+Merkle : SHA-256 sur chunks chiffrés AES-128-GCM
+OS     : Windows-10-10.0.26300-SP0
+CPU    : AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD (24 coeurs logiques)
+Python : 3.11.9

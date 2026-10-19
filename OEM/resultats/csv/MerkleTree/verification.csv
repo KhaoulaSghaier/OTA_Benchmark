@@ -1,0 +1,17 @@
+package_MB,chunk_KB,n_chunks,racine_identique_2_methodes,chunks_valides_acceptes,modification_detectee,permutation_detectee,suppression_detectee,fausse_racine_detectee,resultat
+1,4,256,True,True,True,True,True,True,PASS
+1,16,64,True,True,True,True,True,True,PASS
+1,64,16,True,True,True,True,True,True,PASS
+1,256,4,True,True,True,True,True,True,PASS
+4,4,1024,True,True,True,True,True,True,PASS
+4,16,256,True,True,True,True,True,True,PASS
+4,64,64,True,True,True,True,True,True,PASS
+4,256,16,True,True,True,True,True,True,PASS
+16,4,4096,True,True,True,True,True,True,PASS
+16,16,1024,True,True,True,True,True,True,PASS
+16,64,256,True,True,True,True,True,True,PASS
+16,256,64,True,True,True,True,True,True,PASS
+64,4,16384,True,True,True,True,True,True,PASS
+64,16,4096,True,True,True,True,True,True,PASS
+64,64,1024,True,True,True,True,True,True,PASS
+64,256,256,True,True,True,True,True,True,PASS
