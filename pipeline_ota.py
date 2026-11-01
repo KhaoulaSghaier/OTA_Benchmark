@@ -6,6 +6,7 @@
 #  Lancer :  python pipeline_ota.py                                    (AES-128 + Merkle)
 #            python pipeline_ota.py --chiffrement chacha20
 #            python pipeline_ota.py --digest chaine --chiffrement chacha20
+#            python pipeline_ota.py --digest flat --chiffrement aes256
 #            python pipeline_ota.py --aes 256 --paquet 16 --chunk 16  (ancien nom)
 #
 #  Ce script ne mesure pas de benchmark : il MONTRE que les fichiers du projet
@@ -17,21 +18,26 @@
 #         -> OEM/Chiffrement/ (Aes128 | Aes256 | Chacha20Poly1305), chiffrement.py
 #      2. Brique de digest sur les chunks CHIFFRÉS -> empreinte publiée
 #         -> OEM/Hash/MerkleTree/ (racine + preuves)  ou  OEM/Hash/ChaineHash/ (digest final)
+#            ou  OEM/Hash/FlatHashList/ (digest de la liste + une empreinte par chunk)
 #      3. Manifeste = en-tête du chiffrement + empreinte (à signer par la brique
 #         « Manifest signature »)
 #    Diffusion (Phases 2 à 4) : chaque chunk chiffré part avec sa preuve, s'il y en a une
 #    VÉHICULE / TCU
 #      4. Vérification du digest de chaque chunk AVANT déchiffrement
 #         -> TCU/Verification_hash/MerkleTree/verification_merkle.py  ou
-#            TCU/Verification_hash/ChaineHash/verification_chaine.py
+#            TCU/Verification_hash/ChaineHash/verification_chaine.py  ou
+#            TCU/Verification_hash/FlatHashList/verification_flat.py
 #      5. Déchiffrement + vérification des tags (Phase 5)
 #         -> TCU/Dechiffrement/<Algo>/dechiffrement.py
 #
-#  Les deux briques de digest se distinguent ici :
+#  Les trois briques de digest se distinguent ici :
 #     Merkle  : une preuve par chunk -> un chunk se vérifie seul, accès direct ;
 #               la preuve dépend de la taille du paquet (log2 du nombre de chunks).
 #     Chaîne  : pas de preuve -> le paquet se vérifie d'un bloc, en mémoire
 #               constante ; il faut tous les blobs.
+#     Liste   : une empreinte par chunk (diffusée avec lui) + un digest unique qui
+#               authentifie la liste -> un chunk se vérifie seul en un seul hachage ;
+#               le surcoût est linéaire (32 octets par chunk) au lieu de log2(n).
 #
 #  Scénarios d'attaque montrés : chunk modifié en route, faux chunk fabriqué par un véhicule
 #  compromis qui connaît la CEK, chunks permutés, chunk manquant.
@@ -68,7 +74,7 @@ AEAD = classe_aead(CHIFF)                      # AESGCM ou ChaCha20Poly1305
 
 # =============================================================================
 #  ADAPTATEURS DE DIGEST
-#  Les deux briques n'ont pas la même interface : on les ramène à une seule pour
+#  Les briques n'ont pas la même interface : on les ramène à une seule pour
 #  que le reste du pipeline ne dépende pas du digest choisi.
 # =============================================================================
 class AdaptateurMerkle:
@@ -120,7 +126,32 @@ class AdaptateurChaine:
                f"diffusé avec chaque chunk, vérification chunk par chunk dans l'ordre"
 
 
-ADAPTATEURS = {"merkle": AdaptateurMerkle, "chaine": AdaptateurChaine}
+class AdaptateurFlat:
+    NOM = "Liste plate de hachages SHA-256"
+    CHAMP = "flat_digest"
+
+    def construire(self, chunks):
+        liste = CONSTR.build_liste(chunks)
+        return {"digest": CONSTR.root_of(liste), "empreintes": CONSTR.empreintes_diffusees(liste)}
+
+    def diffuser(self, chunks, emetteur):
+        # chaque chunk part avec SON empreinte (32 o) : c'est la « preuve » de cette brique
+        return [(i, c, emetteur["empreintes"][i]) for i, c in enumerate(chunks)]
+
+    def verifier(self, recus, emetteur, n):
+        try:
+            VERIF.verify_package([c for _i, c, _p in recus], [p for _i, _c, p in recus],
+                                 emetteur["digest"], n)
+        except VERIF.IntegrityError as e:
+            return f"REJET liste : {e} (non déchiffré)"
+        return None
+
+    def note_manifeste(self, n):
+        return f"digest de {CONSTR.HASH_LEN} octets ; 1 empreinte de {CONSTR.HASH_LEN} octets " \
+               f"diffusée avec chaque chunk, chaque chunk se vérifie seul (liste authentifiée d'abord)"
+
+
+ADAPTATEURS = {"merkle": AdaptateurMerkle, "chaine": AdaptateurChaine, "flat": AdaptateurFlat}
 DIGEST = ADAPTATEURS[a.digest]()
 
 

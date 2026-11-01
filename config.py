@@ -4,7 +4,7 @@
 # =============================================================================
 #
 #  Un seul endroit pour les entrées du document de la prof : si une valeur change,
-#  elle change pour AES-128, AES-256 et le Merkle tree en même temps.
+#  elle change pour toutes les briques en même temps.
 #
 #  Organisation du projet :
 #     Projet_OTA/
@@ -15,13 +15,13 @@
 #         Chiffrement/            chiffrement.py + automatisation.py
 #           Aes128/  Aes256/  Chacha20Poly1305/
 #         Hash/                   construction_*.py + automatisation.py
-#           MerkleTree/  ChaineHash/
+#           MerkleTree/  ChaineHash/  FlatHashList/
 #         resultats/csv|plots/    résultats des briques côté OEM
 #       TCU/
 #         Dechiffrement/          dechiffrement.py
 #           Aes128/  Aes256/  Chacha20Poly1305/
 #         Verification_hash/      verification_*.py
-#           MerkleTree/  ChaineHash/
+#           MerkleTree/  ChaineHash/  FlatHashList/
 #         resultats/csv|plots/    résultats des briques côté TCU
 #       Reports/                  comparaisons globales et rapport de stage
 # =============================================================================
@@ -104,6 +104,8 @@ BRIQUES_DIGEST = {
                  "TCU/Verification_hash/MerkleTree/verification_merkle.py"),
     "chaine":   ("OEM/Hash/ChaineHash/construction_chaine.py",
                  "TCU/Verification_hash/ChaineHash/verification_chaine.py"),
+    "flat":     ("OEM/Hash/FlatHashList/construction_flat.py",
+                 "TCU/Verification_hash/FlatHashList/verification_flat.py"),
 }
 
 NOMS_ALGO = {  # nom court -> libellé lisible (utilisé dans les messages et rapports)
