@@ -1,0 +1,16 @@
+SYNTHÈSE — Liste plate de hachages SHA-256 (sur chunks chiffrés AES-128-GCM), Stage 1
+
+Construction la plus rapide : paquet 1 MB, chunk 256 KB -> 1402 MB/s
+Construction la plus lente  : paquet 4 MB, chunk 4 KB -> 1098 MB/s
+
+Paquet de 1 MB, selon la taille de chunk :
+     4 KB :    256 chunks | liste   1131 MB/s ( 80.6 % du max) | vérif    3.6 µs/chunk | empreintes     8192 o (0.781 % du paquet)
+    16 KB :     64 chunks | liste   1334 MB/s ( 95.1 % du max) | vérif   11.9 µs/chunk | empreintes     2048 o (0.195 % du paquet)
+    64 KB :     16 chunks | liste   1379 MB/s ( 98.4 % du max) | vérif   45.9 µs/chunk | empreintes      512 o (0.049 % du paquet)
+   256 KB :      4 chunks | liste   1402 MB/s (100.0 % du max) | vérif  179.0 µs/chunk | empreintes      128 o (0.012 % du paquet)
+
+Paquet de 64 MB : mémoire liste complète 1174 KB (chunks de 4 KB) vs digest seul en flux 0.2 KB
+Vérification TCU / construction OEM (médiane) : x1.01
+Temps CPU / temps réel (médiane)               : x1.01
+Digest dans le manifeste : toujours 32 octets
+Par chunk : 1 empreinte de 32 octets diffusée, 1 seul SHA-256 pour le vérifier, dans n'importe quel ordre (la liste de n empreintes doit être authentifiée d'abord)

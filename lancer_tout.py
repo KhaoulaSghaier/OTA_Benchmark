@@ -14,13 +14,14 @@
 #     3. OEM/Chiffrement/Chacha20Poly1305/automatisation.py Stage 1, brique de chiffrement
 #     4. OEM/Hash/MerkleTree/automatisation.py              Stage 1, brique de digest (sur chunks AES-128)
 #     5. OEM/Hash/ChaineHash/automatisation.py              Stage 1, brique de digest (sur chunks AES-128)
+#     6. OEM/Hash/FlatHashList/automatisation.py            Stage 1, brique de digest (sur chunks AES-128)
 #  Chaque brique écrit ses résultats dans OEM/resultats/csv/<brique>/ et
 #  OEM/resultats/plots/<brique>/.
 #
 #  --matrice ajoute, pour CHAQUE brique de digest et CHAQUE brique de chiffrement,
 #  une exécution supplémentaire dont les résultats vont dans
 #  OEM/resultats/{csv,plots}/<digest>/<digest>-<chiffrement>/. C'est la matrice
-#  "2 digest × 3 chiffrement" : au Stage 1 chaque brique se mesure seule, mais la
+#  "3 digest × 3 chiffrement" : au Stage 1 chaque brique se mesure seule, mais la
 #  matrice est déjà prête pour le Stage 2 (latence de bout en bout).
 #
 #  Ensuite, le script compare les briques entre elles dans Reports/comparaison_globale/ :
@@ -50,6 +51,7 @@ BRIQUES_CHIFFREMENT = [
 BRIQUES_DIGEST = [
     ("Merkle tree SHA-256", "OEM/Hash/MerkleTree", "merkle"),
     ("Chaîne de hachage SHA-256", "OEM/Hash/ChaineHash", "chaine"),
+    ("Liste plate de hachages SHA-256", "OEM/Hash/FlatHashList", "flat"),
 ]
 
 CHIFFREMENT_REFERENCE = "aes128"      # chiffrage de référence pour la mesure des digests
@@ -60,6 +62,8 @@ COLONNES_DIGEST = {
                "mem": "mem_arbre_KB", "label": "arbre"},
     "chaine": {"construction": "chaine_ms_median", "verif": "verif_ms_median",
                "mem": "mem_chaine_KB", "label": "chaîne"},
+    "flat":   {"construction": "liste_ms_median", "verif": "verif_ms_median",
+               "mem": "mem_liste_KB", "label": "liste"},
 }
 
 
@@ -171,7 +175,7 @@ def comparaison_globale(combos):
     d = t[t.package_MB == pmax].sort_values("chunk_KB")
     mbps = lambda ms: pmax / (ms / 1000)
     couleurs = {"aes128": "#2a78d6", "aes256": "#174f96", "chacha20": "#1baf7a",
-                "merkle": "#eb6834", "chaine": "#eda100"}
+                "merkle": "#eb6834", "chaine": "#eda100", "flat": "#8e44ad"}
     plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
                          "grid.color": "#e4e3df", "lines.linewidth": 2, "legend.frameon": False})
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
