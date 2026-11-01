@@ -17,11 +17,15 @@
 #         Hash/                   construction_*.py + automatisation.py
 #           MerkleTree/  ChaineHash/
 #         resultats/csv|plots/    résultats des briques côté OEM
+#         Signature/              manifeste.py (format commun) ; signature.py
+#           EcdsaP256/
 #       TCU/
 #         Dechiffrement/          dechiffrement.py
 #           Aes128/  Aes256/  Chacha20Poly1305/
 #         Verification_hash/      verification_*.py
 #           MerkleTree/  ChaineHash/
+#         Verification_signature/ verification_signature.py
+#           EcdsaP256/
 #         resultats/csv|plots/    résultats des briques côté TCU
 #       Reports/                  comparaisons globales et rapport de stage
 # =============================================================================
@@ -37,6 +41,7 @@ CHUNK_SIZES = [4 * KB, 16 * KB, 64 * KB, 256 * KB]      # chunk size
 PACKAGE_SIZES = [1 * MB, 4 * MB, 16 * MB, 64 * MB]      # package size
 TAG_LEN = 16                                            # tag AES-GCM (fixe)
 HASH = "SHA-256"                                        # hash du Merkle tree (fixe)
+NB_ENTREES_MANIFESTE = [10, 50, 100]                    # manifest size / number of entries (signature)
 
 # ---------------------------------------------------------------- campagne OTA fictive
 CAMPAIGN_ID = b"OTA-CAMPAIGN-001"                       # 16 octets
@@ -106,8 +111,18 @@ BRIQUES_DIGEST = {
                  "TCU/Verification_hash/ChaineHash/verification_chaine.py"),
 }
 
+# Les briques de SIGNATURE du manifeste exposent toutes :
+#      generer_cles(), signer(), cle_publique_octets(), tailles_cle_publique(), NOM_ALGO
+#   et côté TCU : charger_cle_publique(), verifier(), verifier_manifeste(), SignatureError
+#  Le format du manifeste est commun : OEM/Signature/manifeste.py
+BRIQUES_SIGNATURE = {
+    "ecdsa_p256": ("OEM/Signature/EcdsaP256/signature.py",
+                   "TCU/Verification_signature/EcdsaP256/verification_signature.py"),
+}
+
 NOMS_ALGO = {  # nom court -> libellé lisible (utilisé dans les messages et rapports)
     "aes128": "AES-128-GCM", "aes256": "AES-256-GCM", "chacha20": "ChaCha20-Poly1305",
+    "ecdsa_p256": "ECDSA P-256",
 }
 
 
@@ -128,6 +143,16 @@ def charger_digest(nom: str):
                        f"(connues : {', '.join(sorted(BRIQUES_DIGEST))})")
     constr, verif = BRIQUES_DIGEST[nom]
     return (charger_module(constr, f"{nom}_construction"),
+            charger_module(verif, f"{nom}_verification"))
+
+
+def charger_signature(nom: str):
+    """Charge la brique de signature `nom` -> (module signature, module verification)."""
+    if nom not in BRIQUES_SIGNATURE:
+        raise KeyError(f"brique de signature inconnue : {nom!r} "
+                       f"(connues : {', '.join(sorted(BRIQUES_SIGNATURE))})")
+    sig, verif = BRIQUES_SIGNATURE[nom]
+    return (charger_module(sig, f"{nom}_signature"),
             charger_module(verif, f"{nom}_verification"))
 
 
