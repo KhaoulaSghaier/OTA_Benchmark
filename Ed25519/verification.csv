@@ -1,0 +1,4 @@
+n_entries,n_chunks,package_MB,manifest_bytes,manifest_bytes_per_entry,manifest_format,signature_bytes,public_key_bytes,public_key_pem_bytes,private_key_bytes,manifest_digest_bytes,signature_valide,entrees_valides,dechiffre_identique,attaque_manifeste,attaque_entree,attaque_signature,attaque_cle,attaque_troncature,attaque_chunk,resultat
+10,10,0.625,2621,262.1,OTA-MANIFEST-1,64,32,113,32,32,True,True,True,True,True,True,True,True,True,PASS
+50,50,3.125,12182,243.64,OTA-MANIFEST-1,64,32,113,32,32,True,True,True,True,True,True,True,True,True,PASS
+100,100,6.25,24133,241.33,OTA-MANIFEST-1,64,32,113,32,32,True,True,True,True,True,True,True,True,True,PASS

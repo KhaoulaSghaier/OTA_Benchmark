@@ -15,6 +15,7 @@
 #     4. OEM/Hash/MerkleTree/automatisation.py              Stage 1, brique de digest (sur chunks AES-128)
 #     5. OEM/Hash/ChaineHash/automatisation.py              Stage 1, brique de digest (sur chunks AES-128)
 #     6. OEM/Hash/FlatHashList/automatisation.py            Stage 1, brique de digest (sur chunks AES-128)
+#     7. OEM/Signature/Ed25519/automatisation.py            Stage 1, manifest signature + payload ChaCha20
 #  Chaque brique écrit ses résultats dans OEM/resultats/csv/<brique>/ et
 #  OEM/resultats/plots/<brique>/.
 #
@@ -54,6 +55,11 @@ BRIQUES_DIGEST = [
     ("Liste plate de hachages SHA-256", "OEM/Hash/FlatHashList", "flat"),
 ]
 
+# brique de SIGNATURE de manifeste (Stage 1 : Ed25519, payload ChaCha20-Poly1305)
+BRIQUES_SIGNATURE = [
+    ("Ed25519", "OEM/Signature/Ed25519", "ed25519"),
+]
+
 CHIFFREMENT_REFERENCE = "aes128"      # chiffrage de référence pour la mesure des digests
 
 # colonnes de résultat propres à chaque brique de digest
@@ -85,6 +91,12 @@ def lancer(n, quick, matrice):
         print("\n" + "#" * 78 + f"\n#  {nom}  ({dossier}/automatisation.py, N = {n})\n" + "#" * 78, flush=True)
         _lancer(dossier, base + ["--chiffrement", CHIFFREMENT_REFERENCE])
         combos.append((nom, dossier, cle, None))
+
+    # Stage 1 : manifest signature Ed25519 (payload ChaCha20-Poly1305)
+    for nom, dossier, _ in BRIQUES_SIGNATURE:
+        print("\n" + "#" * 78 + f"\n#  Manifest signature {nom}  "
+              f"({dossier}/automatisation.py, N = {n})\n" + "#" * 78, flush=True)
+        _lancer(dossier, ["--n", str(n)])
 
     if matrice:
         for nom, dossier, cle in BRIQUES_DIGEST:

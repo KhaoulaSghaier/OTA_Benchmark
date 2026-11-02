@@ -16,12 +16,16 @@
 #           Aes128/  Aes256/  Chacha20Poly1305/
 #         Hash/                   construction_*.py + automatisation.py
 #           MerkleTree/  ChaineHash/  FlatHashList/
+#         Signature/              signature_ed25519.py + automatisation.py
+#           Ed25519/
 #         resultats/csv|plots/    résultats des briques côté OEM
 #       TCU/
 #         Dechiffrement/          dechiffrement.py
 #           Aes128/  Aes256/  Chacha20Poly1305/
 #         Verification_hash/      verification_*.py
 #           MerkleTree/  ChaineHash/  FlatHashList/
+#         Verification_signature/ verification_ed25519.py
+#           Ed25519/
 #         resultats/csv|plots/    résultats des briques côté TCU
 #       Reports/                  comparaisons globales et rapport de stage
 # =============================================================================
@@ -37,6 +41,15 @@ CHUNK_SIZES = [4 * KB, 16 * KB, 64 * KB, 256 * KB]      # chunk size
 PACKAGE_SIZES = [1 * MB, 4 * MB, 16 * MB, 64 * MB]      # package size
 TAG_LEN = 16                                            # tag AES-GCM (fixe)
 HASH = "SHA-256"                                        # hash du Merkle tree (fixe)
+
+# ---------------------------------------------------------------- Manifest signature
+#  Entrées du document pour la brique « Manifest signature » :
+#     nombre d'entrées du manifeste ∈ {10, 50, 100}
+#  Une entrée décrit un chunk chiffré (index, nonce, AAD, taille, SHA-256).
+#  La taille de chunk est fixée à 64 KB : elle sert seulement à fabriquer un
+#  manifeste réaliste, elle ne fait pas partie des entrées du document.
+SIGNATURE_ENTRY_COUNTS = [10, 50, 100]
+SIGNATURE_CHUNK_SIZE = 64 * KB
 
 # ---------------------------------------------------------------- campagne OTA fictive
 CAMPAIGN_ID = b"OTA-CAMPAIGN-001"                       # 16 octets
@@ -108,9 +121,17 @@ BRIQUES_DIGEST = {
                  "TCU/Verification_hash/FlatHashList/verification_flat.py"),
 }
 
+#  Les briques de SIGNATURE exposent toutes la même API :
+#      NOM_ALGO, generate_keypair(), sign_manifest(), verify_manifest()
+BRIQUES_SIGNATURE = {
+    "ed25519":  ("OEM/Signature/Ed25519/signature_ed25519.py",
+                 "TCU/Verification_signature/Ed25519/verification_ed25519.py"),
+}
+
 NOMS_ALGO = {  # nom court -> libellé lisible (utilisé dans les messages et rapports)
     "aes128": "AES-128-GCM", "aes256": "AES-256-GCM", "chacha20": "ChaCha20-Poly1305",
 }
+NOMS_SIGNATURE = {"ed25519": "Ed25519"}
 
 
 def charger_chiffrement(nom: str):
@@ -131,6 +152,16 @@ def charger_digest(nom: str):
     constr, verif = BRIQUES_DIGEST[nom]
     return (charger_module(constr, f"{nom}_construction"),
             charger_module(verif, f"{nom}_verification"))
+
+
+def charger_signature(nom: str):
+    """Charge la brique de signature `nom` -> (module signature OEM, module vérification TCU)."""
+    if nom not in BRIQUES_SIGNATURE:
+        raise KeyError(f"brique de signature inconnue : {nom!r} "
+                       f"(connues : {', '.join(sorted(BRIQUES_SIGNATURE))})")
+    sign, verif = BRIQUES_SIGNATURE[nom]
+    return (charger_module(sign, f"{nom}_signature"),
+            charger_module(verif, f"{nom}_verification_signature"))
 
 
 def classe_aead(module):

@@ -1,0 +1,11 @@
+Algorithme        : Ed25519 (manifeste) + ChaCha20-Poly1305 (payload)
+OS                : Linux-6.18.55-x86_64-with-glibc2.41
+CPU               : x86_64 (3 coeurs logiques)
+Python            : 3.13.5
+cryptography      : 50.0.2
+pandas            : 3.1.0
+matplotlib        : 3.11.2
+Date              : 2026-11-01T23:40:24
+N exécutions      : 100
+Entrées           : 10, 50, 100
+Taille de chunk   : 65536 octets (64 KB)

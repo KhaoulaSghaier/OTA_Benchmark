@@ -1,0 +1,25 @@
+n_entries,attaque,detectee,resultat
+10,manifeste : version modifiée,True,OK
+10,manifeste : empreinte d'entrée modifiée,True,OK
+10,manifeste : entrée modifiée (contrôle direct),True,OK
+10,signature : un bit modifié,True,OK
+10,clé publique : mauvaise clé,True,OK
+10,manifeste : tronqué (entrée supprimée),True,OK
+10,chunk : un bit modifié,True,OK
+10,chunk : deux chunks permutés,True,OK
+50,manifeste : version modifiée,True,OK
+50,manifeste : empreinte d'entrée modifiée,True,OK
+50,manifeste : entrée modifiée (contrôle direct),True,OK
+50,signature : un bit modifié,True,OK
+50,clé publique : mauvaise clé,True,OK
+50,manifeste : tronqué (entrée supprimée),True,OK
+50,chunk : un bit modifié,True,OK
+50,chunk : deux chunks permutés,True,OK
+100,manifeste : version modifiée,True,OK
+100,manifeste : empreinte d'entrée modifiée,True,OK
+100,manifeste : entrée modifiée (contrôle direct),True,OK
+100,signature : un bit modifié,True,OK
+100,clé publique : mauvaise clé,True,OK
+100,manifeste : tronqué (entrée supprimée),True,OK
+100,chunk : un bit modifié,True,OK
+100,chunk : deux chunks permutés,True,OK

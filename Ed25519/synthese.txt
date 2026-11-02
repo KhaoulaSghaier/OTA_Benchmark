@@ -1,0 +1,15 @@
+SYNTHÈSE — Manifest signature Ed25519 + payload ChaCha20-Poly1305
+
+Nombre d'exécutions par taille : 100
+Signature Ed25519 : 64 octets ; clé publique : 32 octets bruts (113 octets PEM) ; empreinte signée : 32 octets SHA-256.
+
+Pour chaque taille de manifeste (médiane sur N exécutions) :
+   10 entrées : manifeste   2621 octets (262.1 o/entrée) | signature   0.041 ms (CPU   0.043 ms) | vérif. signature   0.090 ms (total   1.100 ms avec entrées) | RAM    6.7/   6.7 KB
+   50 entrées : manifeste  12182 octets (243.6 o/entrée) | signature   0.096 ms (CPU   0.101 ms) | vérif. signature   0.146 ms (total   5.217 ms avec entrées) | RAM   25.3/  25.3 KB
+  100 entrées : manifeste  24133 octets (241.3 o/entrée) | signature   0.169 ms (CPU   0.176 ms) | vérif. signature   0.217 ms (total  10.437 ms avec entrées) | RAM   48.7/  48.7 KB
+
+Manifeste le plus grand : 100 entrées -> 24133 octets, soit 0.3682 % du paquet de 6.25 MB.
+
+Lecture : le temps de signature et de vérification Ed25519 est presque constant ; la légère croissance avec le nombre d'entrées vient de la sérialisation JSON et du SHA-256 du manifeste, pas de l'opération Ed25519.
+Coût marginal par entrée (10 -> 100) : 1.42 µs pour la signature ; 1.41 µs pour la vérification.
+La signature de 64 octets représente 0.27 à 2.44 % de la taille du manifeste.
