@@ -11,22 +11,20 @@
 #  Ce script exécute, l'une après l'autre et sur la MÊME machine :
 #     1. OEM/Chiffrement/Aes128/automatisation.py           Stage 1, brique de chiffrement
 #     2. OEM/Chiffrement/Aes256/automatisation.py           Stage 1, brique de chiffrement
-#     3. OEM/Chiffrement/Chacha20Poly1305/automatisation.py Stage 1, brique de chiffrement
 #     4. OEM/Hash/MerkleTree/automatisation.py              Stage 1, brique de digest (sur chunks AES-128)
 #     5. OEM/Hash/ChaineHash/automatisation.py              Stage 1, brique de digest (sur chunks AES-128)
 #     6. OEM/Hash/FlatHashList/automatisation.py            Stage 1, brique de digest (sur chunks AES-128)
-#     7. OEM/Signature/Ed25519/automatisation.py            Stage 1, manifest signature + payload ChaCha20
 #  Chaque brique écrit ses résultats dans OEM/resultats/csv/<brique>/ et
 #  OEM/resultats/plots/<brique>/.
 #
 #  --matrice ajoute, pour CHAQUE brique de digest et CHAQUE brique de chiffrement,
 #  une exécution supplémentaire dont les résultats vont dans
 #  OEM/resultats/{csv,plots}/<digest>/<digest>-<chiffrement>/. C'est la matrice
-#  "3 digest × 3 chiffrement" : au Stage 1 chaque brique se mesure seule, mais la
+#  "digest × chiffrement" : au Stage 1 chaque brique se mesure seule, mais la
 #  matrice est déjà prête pour le Stage 2 (latence de bout en bout).
 #
 #  Ensuite, le script compare les briques entre elles dans Reports/comparaison_globale/ :
-#     - les 3 chiffrements entre eux (même machine, même script : comparaison équitable)
+#     - les briques de chiffrement entre elles (même machine, même script : comparaison équitable)
 #     - le coût de chaque digest par rapport à chaque chiffrement, côté OEM et côté véhicule
 # =============================================================================
 
@@ -43,7 +41,6 @@ RACINE = Path(__file__).resolve().parent
 BRIQUES_CHIFFREMENT = [
     ("AES-128-GCM", "OEM/Chiffrement/Aes128", "aes128"),
     ("AES-256-GCM", "OEM/Chiffrement/Aes256", "aes256"),
-    ("ChaCha20-Poly1305", "OEM/Chiffrement/Chacha20Poly1305", "chacha20"),
 ]
 
 # briques de DIGEST (Stage 1 : chacune se mesure seule, sur les chunks chiffrés
@@ -53,11 +50,6 @@ BRIQUES_DIGEST = [
     ("Merkle tree SHA-256", "OEM/Hash/MerkleTree", "merkle"),
     ("Chaîne de hachage SHA-256", "OEM/Hash/ChaineHash", "chaine"),
     ("Liste plate de hachages SHA-256", "OEM/Hash/FlatHashList", "flat"),
-]
-
-# brique de SIGNATURE de manifeste (Stage 1 : Ed25519, payload ChaCha20-Poly1305)
-BRIQUES_SIGNATURE = [
-    ("Ed25519", "OEM/Signature/Ed25519", "ed25519"),
 ]
 
 CHIFFREMENT_REFERENCE = "aes128"      # chiffrage de référence pour la mesure des digests
@@ -91,12 +83,6 @@ def lancer(n, quick, matrice):
         print("\n" + "#" * 78 + f"\n#  {nom}  ({dossier}/automatisation.py, N = {n})\n" + "#" * 78, flush=True)
         _lancer(dossier, base + ["--chiffrement", CHIFFREMENT_REFERENCE])
         combos.append((nom, dossier, cle, None))
-
-    # Stage 1 : manifest signature Ed25519 (payload ChaCha20-Poly1305)
-    for nom, dossier, _ in BRIQUES_SIGNATURE:
-        print("\n" + "#" * 78 + f"\n#  Manifest signature {nom}  "
-              f"({dossier}/automatisation.py, N = {n})\n" + "#" * 78, flush=True)
-        _lancer(dossier, ["--n", str(n)])
 
     if matrice:
         for nom, dossier, cle in BRIQUES_DIGEST:

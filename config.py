@@ -16,7 +16,7 @@
 #           Aes128/  Aes256/  Chacha20Poly1305/
 #         Hash/                   construction_*.py + automatisation.py
 #           MerkleTree/  ChaineHash/  FlatHashList/
-#         Signature/              signature_ed25519.py + automatisation.py
+#         Signature/              signature_ed25519.py
 #           Ed25519/
 #         resultats/csv|plots/    résultats des briques côté OEM
 #       TCU/

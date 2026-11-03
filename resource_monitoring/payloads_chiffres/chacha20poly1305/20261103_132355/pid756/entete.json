@@ -1,0 +1,9 @@
+{
+  "algo": "ChaCha20-Poly1305",
+  "campaign_id": "4f54412d43414d504149474e2d303031",
+  "version": 1,
+  "nonce_prefix": "a72ea699",
+  "chunk_size": 65536,
+  "n_chunks": 64,
+  "total_len": 4194304
+}

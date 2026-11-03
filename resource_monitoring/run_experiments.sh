@@ -3,7 +3,11 @@ set -Eeuo pipefail
 
 # ============== PARAMÈTRES À MODIFIER ==============
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-PROGRAM=(python3 "$SCRIPT_DIR/example_workload.py" --duration 90)
+if [[ -n "${PROGRAM_CMD:-}" ]]; then
+  read -r -a PROGRAM <<< "$PROGRAM_CMD"   # commande personnalisée via PROGRAM_CMD
+else
+  PROGRAM=(python3 "$SCRIPT_DIR/example_workload.py" --duration 90)
+fi
 REPETITIONS="${REPETITIONS:-5}"             # Nombre de répétitions complètes souhaitées
 SAMPLE_INTERVAL="${SAMPLE_INTERVAL:-1}"      # Secondes entre échantillons ; valeur par défaut : 1
 RESULTS_DIR="${RESULTS_DIR:-$SCRIPT_DIR/results}"
