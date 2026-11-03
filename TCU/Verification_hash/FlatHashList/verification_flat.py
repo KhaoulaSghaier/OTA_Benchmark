@@ -5,7 +5,7 @@
 # =============================================================================
 #
 #  Prérequis :  aucun (hashlib fait partie de Python)
-#  Lancer   :  python verification_flat.py      (démo : vérification + attaques)
+#  Lancer   :  python verification_flat.py --chiffrement aes128 --paquet 4 --chunk 64
 #
 #  Rôle dans le protocole (Phase 4, véhicule) :
 #     le TCU connaît le digest (manifeste signé par l'OEM) et le nombre de chunks.
@@ -99,43 +99,11 @@ def verify_package(chunks: list, empreintes: list, digest: bytes, n_chunks: int)
 
 
 # -----------------------------------------------------------------------------
-#  DÉMO (utilise construction_flat.py seulement pour fabriquer un paquet de test)
+#  PROGRAMME : étape TCU lancée seule (lit / écrit les fichiers de donnees/, voir stockage.py)
 # -----------------------------------------------------------------------------
 if __name__ == "__main__":
-    import os
     import sys
     from pathlib import Path
-    RACINE = Path(__file__).resolve().parents[3]        # Projet_OTA/
-    sys.path.insert(0, str(RACINE / "OEM" / "Hash" / Path(__file__).resolve().parent.name))
-    from construction_flat import split_chunks, build_liste, root_of, empreintes_diffusees
-
-    paquet = os.urandom(1024 * 1024)
-    chunks = [bytes(c) for c in split_chunks(paquet, 64 * 1024)]
-    liste = build_liste(chunks)
-    digest, empreintes, n = root_of(liste), empreintes_diffusees(liste), len(chunks)
-
-    verify_package(chunks, empreintes, digest, n)
-    print(f"Vérification : OK, les {n} chunks correspondent à la liste signée")
-    print(f"Chunk 5 vérifié seul : {verify_chunk(chunks[5], 5, empreintes)}")
-
-    def attaque(nom, ch, em=empreintes, dg=digest, nn=n):
-        try:
-            verify_package(ch, em, dg, nn); print(f"  {nom:<30} NON détectée !")
-        except IntegrityError as e:
-            print(f"  {nom:<30} détectée -> {e}")
-
-    print("Attaques :")
-    modif = list(chunks); b = bytearray(modif[3]); b[0] ^= 1; modif[3] = bytes(b)
-    attaque("1 bit modifié (chunk 3)", modif)
-    attaque("chunks inversés", [chunks[1], chunks[0]] + chunks[2:],
-            [empreintes[1], empreintes[0]] + empreintes[2:])
-    autre = [bytes(c) for c in split_chunks(os.urandom(len(paquet)), 64 * 1024)]
-    attaque("chunk d'un autre paquet", chunks[:7] + [autre[7]] + chunks[8:])
-    faux = list(empreintes); faux[5] = os.urandom(32)
-    attaque("empreinte falsifiée (chunk 5)", chunks, em=faux)
-    fausse = list(empreintes); fausse[3] = chunk_hash(modif[3])
-    attaque("chunk + empreinte falsifiés", modif, em=fausse)
-    attaque("chunk supprimé", chunks[:-1], em=empreintes[:-1])
-    attaque("troncature cachée", chunks[:-1], em=empreintes[:-1], nn=n - 1)
-    attaque("chunk ajouté", chunks + [autre[0]], em=empreintes + [empreintes[0]])
-    attaque("faux digest", chunks, dg=os.urandom(HASH_LEN))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))      # TCU/etapes_tcu.py
+    from etapes_tcu import main_verification_digest
+    main_verification_digest("flat")

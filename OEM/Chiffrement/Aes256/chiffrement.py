@@ -4,7 +4,7 @@
 # =============================================================================
 #
 #  Prérequis :  pip install cryptography
-#  Lancer   :  python chiffrement.py        (petite démo de chiffrement)
+#  Lancer   :  python chiffrement.py --paquet 4 --chunk 64
 #
 #  Rôle dans le protocole (Phase 1, OEM) :
 #     CEK tirée aléatoirement, C_payload = AEAD_CEK(paquet), chunk par chunk.
@@ -82,7 +82,7 @@ def _aad(h: Header, i: int) -> bytes:
 # -----------------------------------------------------------------------------
 def aes_gcm_chiffrer(cle: bytes, nonce: bytes, clair: bytes, aad: bytes = None) -> bytes:
     """Primitive brute : AES-GCM(clé, nonce, clair, aad) -> ciphertext || tag.
-    Sert à rejouer les vecteurs de test officiels de GCM (automatisation, étape 1)."""
+    Sert à rejouer les vecteurs de test officiels de GCM (voir verifier_vecteurs.py)."""
     if len(cle) != KEY_LEN:
         raise ValueError(f"{NOM_ALGO} attend une clé de {KEY_LEN} octets")
     if len(nonce) != NONCE_LEN:
@@ -113,14 +113,11 @@ def encrypt_package(cek: bytes, package: bytes, chunk_size: int,
 
 
 # -----------------------------------------------------------------------------
-#  DÉMO
+#  PROGRAMME : étape OEM lancée seule (lit / écrit les fichiers de donnees/, voir stockage.py)
 # -----------------------------------------------------------------------------
 if __name__ == "__main__":
-    cek = generate_cek()
-    firmware = os.urandom(1024 * 1024)                 # 1 MB de faux firmware
-    h, ct = encrypt_package(cek, firmware, 16 * 1024, b"OTA-CAMPAIGN-001", version=7)
-    print(f"Algorithme      : {NOM_ALGO} (clé de {KEY_BITS} bits)")
-    print(f"Paquet en clair : {len(firmware)} octets")
-    print(f"Découpage       : {h.n_chunks} chunks de {h.chunk_size} octets")
-    print(f"Paquet chiffré  : {sum(map(len, ct))} octets (+{h.n_chunks} x {TAG_LEN} B de tags)")
-    print(f"Chunk 0 (début) : {ct[0][:16].hex()}...")
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))      # OEM/etapes_oem.py
+    from etapes_oem import main_chiffrement
+    main_chiffrement("aes256")

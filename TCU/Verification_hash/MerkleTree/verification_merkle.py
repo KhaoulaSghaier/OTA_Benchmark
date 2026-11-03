@@ -4,7 +4,7 @@
 # =============================================================================
 #
 #  Prérequis :  aucun (hashlib fait partie de Python)
-#  Lancer   :  python verification_merkle.py      (démo : vérification + attaques)
+#  Lancer   :  python verification_merkle.py --chiffrement aes128 --paquet 4 --chunk 64
 #
 #  Rôle dans le protocole (Phase 4, véhicule) :
 #     le TCU connaît la racine (manifeste signé par l'OEM) et le nombre de chunks.
@@ -76,36 +76,11 @@ def verify_package(chunks: list, preuves: list, racine: bytes, n_chunks: int) ->
 
 
 # -----------------------------------------------------------------------------
-#  DÉMO (utilise construction_merkle.py seulement pour fabriquer un paquet de test)
+#  PROGRAMME : étape TCU lancée seule (lit / écrit les fichiers de donnees/, voir stockage.py)
 # -----------------------------------------------------------------------------
 if __name__ == "__main__":
-    import os
     import sys
     from pathlib import Path
-    RACINE = Path(__file__).resolve().parents[3]        # Projet_OTA/
-    sys.path.insert(0, str(RACINE / "OEM" / "Hash" / Path(__file__).resolve().parent.name))
-    from construction_merkle import split_chunks, build_tree, root_of, all_proofs
-
-    paquet = os.urandom(1024 * 1024)
-    chunks = [bytes(c) for c in split_chunks(paquet, 64 * 1024)]
-    levels = build_tree(chunks)
-    racine, preuves, n = root_of(levels), all_proofs(levels), len(chunks)
-
-    verify_package(chunks, preuves, racine, n)
-    print(f"Vérification : OK, les {n} chunks correspondent à la racine signée")
-
-    def attaque(nom, ch, pr=preuves, rac=racine, nn=n):
-        try:
-            verify_package(ch, pr, rac, nn); print(f"  {nom:<28} NON détectée !")
-        except IntegrityError as e:
-            print(f"  {nom:<28} détectée -> {e}")
-
-    print("Attaques :")
-    modif = list(chunks); b = bytearray(modif[3]); b[0] ^= 1; modif[3] = bytes(b)
-    attaque("1 bit modifié", modif)
-    attaque("chunks inversés", [chunks[1], chunks[0]] + chunks[2:])
-    autre = [bytes(c) for c in split_chunks(os.urandom(len(paquet)), 64 * 1024)]
-    attaque("chunk d'un autre paquet", chunks[:7] + [autre[7]] + chunks[8:])
-    attaque("chunk supprimé", chunks[:-1], preuves[:-1])
-    attaque("chunk ajouté", chunks + [autre[0]], preuves + [preuves[0]], nn=n)
-    attaque("fausse racine", chunks, rac=os.urandom(32))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))      # TCU/etapes_tcu.py
+    from etapes_tcu import main_verification_digest
+    main_verification_digest("merkle")

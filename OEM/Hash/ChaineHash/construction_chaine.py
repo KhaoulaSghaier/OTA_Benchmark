@@ -5,7 +5,7 @@
 # =============================================================================
 #
 #  Prérequis :  aucun (hashlib fait partie de Python ; il utilise OpenSSL)
-#  Lancer   :  python construction_chaine.py      (petite démo)
+#  Lancer   :  python construction_chaine.py --chiffrement aes128 --paquet 4 --chunk 64
 #
 #  Rôle dans le protocole (Phase 1, OEM) :
 #     découpage du paquet en chunks -> chaînage À REBOURS -> DIGEST (32 octets).
@@ -49,7 +49,7 @@ PREFIXE = b"\x02"      # séparation de domaine (le Merkle tree utilise 0x00 et 
 # Fin de chaîne : constante fixe et documentée. C'est le maillon diffusé avec le
 # DERNIER chunk ; une chaîne vide a donc ce digest.
 FIN = hashlib.sha256(b"Projet_OTA:chaine-hachage:fin").digest()
-GRAINE = FIN           # ancien nom, gardé pour compatibilité avec automatisation.py
+GRAINE = FIN           # ancien nom de FIN, gardé pour compatibilité
 
 
 # -----------------------------------------------------------------------------
@@ -139,17 +139,11 @@ def chain_length(n_chunks: int) -> int:
 
 
 # -----------------------------------------------------------------------------
-#  DÉMO
+#  PROGRAMME : étape OEM lancée seule (lit / écrit les fichiers de donnees/, voir stockage.py)
 # -----------------------------------------------------------------------------
 if __name__ == "__main__":
-    import os
-    paquet = os.urandom(1024 * 1024)                     # 1 MB (des octets aléatoires, comme un paquet chiffré)
-    chunks = split_chunks(paquet, 64 * 1024)
-    chaine = build_chaine(chunks)
-    digest = root_of(chaine)
-    print(f"Paquet            : {len(paquet)} octets en {len(chunks)} chunks de 64 KB")
-    print(f"Chaîne            : {len(chaine)} maillons de {HASH_LEN} octets (calculés à rebours)")
-    print(f"Digest (manifeste): {digest.hex()}")
-    print(f"Digest en flux    : {'identique' if compute_digest_stream(chunks) == digest else 'DIFFÉRENT !'}")
-    print(f"Fin de chaîne     : {FIN.hex()}")
-    print(f"Diffusé en plus   : {len(chaine) * HASH_LEN} octets (1 maillon de 32 o par chunk)")
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))      # OEM/etapes_oem.py
+    from etapes_oem import main_digest
+    main_digest("chaine")

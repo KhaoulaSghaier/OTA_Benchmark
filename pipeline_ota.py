@@ -1,251 +1,152 @@
 #!/usr/bin/env python3
 # =============================================================================
-#  PIPELINE OTA DE BOUT EN BOUT — comment les briques s'enchaînent
+#  PIPELINE OTA DE BOUT EN BOUT — chiffrement + digest + signature, OEM puis TCU
 # =============================================================================
 #
-#  Lancer :  python pipeline_ota.py                                    (AES-128 + Merkle)
-#            python pipeline_ota.py --chiffrement chacha20
-#            python pipeline_ota.py --digest chaine --chiffrement chacha20
-#            python pipeline_ota.py --digest flat --chiffrement aes256
-#            python pipeline_ota.py --aes 256 --paquet 16 --chunk 16  (ancien nom)
+#  Lancer :  python pipeline_ota.py                                   (AES-128 + Merkle + ECDSA P-256)
+#            python pipeline_ota.py --chiffrement chacha20 --digest flat --signature ed25519
+#            python pipeline_ota.py --paquet 16 --chunk 16 --entrees 100
 #
-#  Ce script ne mesure pas de benchmark : il MONTRE que les fichiers du projet
-#  fonctionnent ensemble, dans l'ordre du protocole, et que les briques se
-#  combinent librement (une brique de digest × une brique de chiffrement).
+#  Ce script ne mesure pas de benchmark (c'est le rôle de resource_monitoring/) :
+#  il MONTRE que les étapes s'enchaînent, dans l'ordre du protocole, en passant
+#  par les FICHIERS de donnees/ comme le feraient deux machines différentes.
 #
-#    OEM (Phase 1)
-#      1. CEK aléatoire + chiffrement du paquet chunk par chunk
-#         -> OEM/Chiffrement/ (Aes128 | Aes256 | Chacha20Poly1305), chiffrement.py
-#      2. Brique de digest sur les chunks CHIFFRÉS -> empreinte publiée
-#         -> OEM/Hash/MerkleTree/ (racine + preuves)  ou  OEM/Hash/ChaineHash/ (digest final)
-#            ou  OEM/Hash/FlatHashList/ (digest de la liste + une empreinte par chunk)
-#      3. Manifeste = en-tête du chiffrement + empreinte (à signer par la brique
-#         « Manifest signature »)
-#    Diffusion (Phases 2 à 4) : chaque chunk chiffré part avec sa preuve, s'il y en a une
-#    VÉHICULE / TCU
-#      4. Vérification du digest de chaque chunk AVANT déchiffrement
-#         -> TCU/Verification_hash/MerkleTree/verification_merkle.py  ou
-#            TCU/Verification_hash/ChaineHash/verification_chaine.py  ou
-#            TCU/Verification_hash/FlatHashList/verification_flat.py
-#      5. Déchiffrement + vérification des tags (Phase 5)
-#         -> TCU/Dechiffrement/<Algo>/dechiffrement.py
+#    OEM (constructeur)                                         fichiers produits
+#      1. chiffrement du paquet, chunk par chunk      -> donnees/oem/chiffres/  + CEK (canal_cle/)
+#      2. digest sur les chunks CHIFFRÉS              -> donnees/oem/digest/    (racine + preuves)
+#      3. manifeste (en-tête + racine + N entrées)    -> donnees/oem/manifestes/ (manifeste + signature)
+#         signé avec la clé privée du constructeur
+#    VÉHICULE (TCU)                                             fichiers lus
+#      4. vérification de la signature (clé publique installée à l'usine) + anti-rejeu
+#      5. vérification de chaque chunk avec la racine LUE DANS LE MANIFESTE VÉRIFIÉ
+#      6. déchiffrement avec la CEK et l'en-tête du manifeste -> donnees/tcu/firmware/
 #
-#  Les trois briques de digest se distinguent ici :
-#     Merkle  : une preuve par chunk -> un chunk se vérifie seul, accès direct ;
-#               la preuve dépend de la taille du paquet (log2 du nombre de chunks).
-#     Chaîne  : pas de preuve -> le paquet se vérifie d'un bloc, en mémoire
-#               constante ; il faut tous les blobs.
-#     Liste   : une empreinte par chunk (diffusée avec lui) + un digest unique qui
-#               authentifie la liste -> un chunk se vérifie seul en un seul hachage ;
-#               le surcoût est linéaire (32 octets par chunk) au lieu de log2(n).
-#
-#  Scénarios d'attaque montrés : chunk modifié en route, faux chunk fabriqué par un véhicule
-#  compromis qui connaît la CEK, chunks permutés, chunk manquant.
+#  Toutes les briques se combinent : 3 chiffrements x 3 digests x 2 signatures.
+#  Puis des attaques sont rejouées pour montrer quelle brique arrête quoi.
 # =============================================================================
 
 import argparse
-import hashlib
 import json
 import os
-import time
-from types import SimpleNamespace
+import sys
+from pathlib import Path
 
-from config import (KB, MB, CAMPAIGN_ID, VERSION, BRIQUES_CHIFFREMENT, BRIQUES_DIGEST,
-                    charger_chiffrement, charger_digest, classe_aead)
+RACINE = Path(__file__).resolve().parent
+sys.path[:0] = [str(RACINE), str(RACINE / "OEM"), str(RACINE / "TCU")]
+
+import stockage as S                                                  # noqa: E402
+from config import (BRIQUES_CHIFFREMENT, BRIQUES_DIGEST, BRIQUES_SIGNATURE, NOMS_ALGO,  # noqa: E402
+                    VERSION, oem_chiffrement, oem_signature, tcu_signature, classe_aead)
+import etapes_oem as OEM                                              # noqa: E402
+import etapes_tcu as TCU                                              # noqa: E402
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--chiffrement", choices=sorted(BRIQUES_CHIFFREMENT), default="aes128",
-                help="brique de chiffrement du paquet")
-ap.add_argument("--digest", choices=sorted(BRIQUES_DIGEST), default="merkle",
-                help="brique de digest calculée sur les chunks chiffrés")
-ap.add_argument("--aes", type=int, choices=[128, 256],
-                help="ancien nom : équivaut à --chiffrement aes128 / aes256")
+ap.add_argument("--chiffrement", choices=sorted(BRIQUES_CHIFFREMENT), default="aes128")
+ap.add_argument("--digest", choices=sorted(BRIQUES_DIGEST), default="merkle")
+ap.add_argument("--signature", choices=sorted(BRIQUES_SIGNATURE), default="ecdsa_p256")
 ap.add_argument("--paquet", type=int, default=4, help="taille du paquet en MB")
 ap.add_argument("--chunk", type=int, default=64, help="taille de chunk en KB")
+ap.add_argument("--entrees", type=int, default=10, help="nombre d'entrées du manifeste")
+ap.add_argument("--sans-attaques", action="store_true")
 a = ap.parse_args()
-
-nom_chiff = f"aes{a.aes}" if a.aes else a.chiffrement
-
-# Chargement des briques du projet (noms uniques : les briques portent les mêmes noms de fichiers)
-CHIFF, DECHIFF = charger_chiffrement(nom_chiff)
-CONSTR, VERIF = charger_digest(a.digest)
-AEAD = classe_aead(CHIFF)                      # AESGCM ou ChaCha20Poly1305
-
-
-# =============================================================================
-#  ADAPTATEURS DE DIGEST
-#  Les briques n'ont pas la même interface : on les ramène à une seule pour
-#  que le reste du pipeline ne dépende pas du digest choisi.
-# =============================================================================
-class AdaptateurMerkle:
-    NOM = "Merkle tree SHA-256"
-    CHAMP = "merkle_root"
-
-    def construire(self, chunks):
-        levels = CONSTR.build_tree(chunks)
-        return {"racine": CONSTR.root_of(levels), "preuves": CONSTR.all_proofs(levels)}
-
-    def diffuser(self, chunks, emetteur):
-        return [(i, c, emetteur["preuves"][i]) for i, c in enumerate(chunks)]
-
-    def verifier(self, recus, emetteur, n):
-        for i, (_idx, c, p) in enumerate(recus):
-            if not VERIF.verify_chunk(c, i, n, p, emetteur["racine"]):
-                return f"REJET Merkle : chunk {i} ne correspond pas à la racine signée (non déchiffré)"
-        return None
-
-    def note_manifeste(self, n):
-        return f"racine unique de {CONSTR.HASH_LEN} octets ; preuve par chunk de " \
-               f"{CONSTR.tree_depth(n) * CONSTR.HASH_LEN} octets au maximum"
-
-
-class AdaptateurChaine:
-    NOM = "Chaîne de hachage SHA-256"
-    CHAMP = "chaine_digest"
-
-    def construire(self, chunks):
-        chaine = CONSTR.build_chaine(chunks)
-        return {"digest": CONSTR.root_of(chaine), "maillons": CONSTR.maillons_diffuses(chaine)}
-
-    def diffuser(self, chunks, emetteur):
-        # chaque chunk part avec le maillon (32 o) qui permet de vérifier le chunk SUIVANT
-        return [(i, c, emetteur["maillons"][i]) for i, c in enumerate(chunks)]
-
-    def verifier(self, recus, emetteur, n):
-        v = VERIF.VerificateurChaine(emetteur["digest"], n)
-        try:
-            for _i, c, m in recus:                              # dans l'ordre de réception
-                v.recevoir(c, m)
-            v.terminer()
-        except VERIF.IntegrityError as e:
-            return f"REJET chaîne : {e} (non déchiffré)"
-        return None
-
-    def note_manifeste(self, n):
-        return f"digest de {CONSTR.HASH_LEN} octets ; 1 maillon de {CONSTR.HASH_LEN} octets " \
-               f"diffusé avec chaque chunk, vérification chunk par chunk dans l'ordre"
-
-
-class AdaptateurFlat:
-    NOM = "Liste plate de hachages SHA-256"
-    CHAMP = "flat_digest"
-
-    def construire(self, chunks):
-        liste = CONSTR.build_liste(chunks)
-        return {"digest": CONSTR.root_of(liste), "empreintes": CONSTR.empreintes_diffusees(liste)}
-
-    def diffuser(self, chunks, emetteur):
-        # chaque chunk part avec SON empreinte (32 o) : c'est la « preuve » de cette brique
-        return [(i, c, emetteur["empreintes"][i]) for i, c in enumerate(chunks)]
-
-    def verifier(self, recus, emetteur, n):
-        try:
-            VERIF.verify_package([c for _i, c, _p in recus], [p for _i, _c, p in recus],
-                                 emetteur["digest"], n)
-        except VERIF.IntegrityError as e:
-            return f"REJET liste : {e} (non déchiffré)"
-        return None
-
-    def note_manifeste(self, n):
-        return f"digest de {CONSTR.HASH_LEN} octets ; 1 empreinte de {CONSTR.HASH_LEN} octets " \
-               f"diffusée avec chaque chunk, chaque chunk se vérifie seul (liste authentifiée d'abord)"
-
-
-ADAPTATEURS = {"merkle": AdaptateurMerkle, "chaine": AdaptateurChaine, "flat": AdaptateurFlat}
-DIGEST = ADAPTATEURS[a.digest]()
+ch, dg, sg, p, c, n = a.chiffrement, a.digest, a.signature, a.paquet, a.chunk, a.entrees
+INSTALLEE = VERSION - 1                      # le véhicule a la version précédente
 
 
 def etape(titre):
-    print(f"\n--- {titre} " + "-" * max(0, 70 - len(titre)))
+    print(f"\n--- {titre} " + "-" * max(0, 72 - len(titre)))
 
 
-def chrono(f):
-    t0 = time.perf_counter(); r = f(); return r, (time.perf_counter() - t0) * 1e3
-
+print(f"Combinaison : {NOMS_ALGO[ch]} + {NOMS_ALGO[dg]} + {NOMS_ALGO[sg]} | "
+      f"paquet {p} MB, chunks {c} KB, manifeste de {n} entrées")
 
 # =============================================================================
 #  CÔTÉ OEM
 # =============================================================================
-print(f"Combinaison testée : chiffrement {CHIFF.NOM_ALGO} + digest {DIGEST.NOM}")
-firmware = os.urandom(a.paquet * MB)
-etape(f"OEM 1 — chiffrement {CHIFF.NOM_ALGO} (paquet {a.paquet} MB, chunks {a.chunk} KB)")
-cek = CHIFF.generate_cek()
-(h, chiffres), t = chrono(lambda: CHIFF.encrypt_package(cek, firmware, a.chunk * KB, CAMPAIGN_ID, VERSION))
-print(f"{h.n_chunks} chunks chiffrés ({sum(map(len, chiffres))} octets) en {t:.2f} ms")
+etape("OEM 1 — chiffrement")
+r = OEM.chiffrer(ch, p, c)
+print(f"{r['n_chunks']} chunks chiffrés en {r['chiffrement_ms_median']:.2f} ms -> {r['dossier']}")
 
-etape(f"OEM 2 — {DIGEST.NOM} sur les chunks chiffrés")
-emetteur, t = chrono(lambda: DIGEST.construire(chiffres))
-racine = emetteur["racine"] if "racine" in emetteur else emetteur["digest"]
-print(f"empreinte calculée en {t:.2f} ms ; {DIGEST.CHAMP} = {racine.hex()[:32]}...")
-print(f"manifeste : {DIGEST.note_manifeste(h.n_chunks)}")
+etape("OEM 2 — digest sur les chunks chiffrés")
+r = OEM.calculer_digest(dg, ch, p, c)
+print(f"racine de {r['racine_octets']} octets en {r['construction_ms_median']:.2f} ms ; "
+      f"preuves diffusées : {r['preuves_octets']} octets -> {r['dossier']}")
 
-etape("OEM 3 — manifeste (publié, puis signé par la brique « Manifest signature »)")
-manifeste = {
-    "campaign_id": h.campaign_id.hex(), "version": h.version, "algo": CHIFF.NOM_ALGO,
-    "digest_algo": DIGEST.NOM, "nonce_prefix": h.nonce_prefix.hex(), "chunk_size": h.chunk_size,
-    "n_chunks": h.n_chunks, "total_len": h.total_len, DIGEST.CHAMP: racine.hex(),
-}
-octets_manifeste = json.dumps(manifeste, sort_keys=True).encode()
-print(json.dumps(manifeste, indent=2))
-print(f"empreinte SHA-256 du manifeste (c'est elle qui est signée) : "
-      f"{hashlib.sha256(octets_manifeste).hexdigest()[:32]}...")
-
-# Diffusion : (index, chunk chiffré, preuve éventuelle). La CEK, elle, voyage protégée par CP-ABE.
-diffusion = DIGEST.diffuser(chiffres, emetteur)
-
+etape("OEM 3 — manifeste signé")
+r = OEM.signer_manifeste(sg, n, VERSION, ch, dg, p, c)
+print(f"manifeste de {r['manifeste_octets']} octets, signature de {r['signature_octets']} octets "
+      f"en {r['signature_us_median']:.0f} µs -> {r['dossier']}")
 
 # =============================================================================
-#  CÔTÉ VÉHICULE (TCU)
+#  CÔTÉ VÉHICULE (TCU) : ne lit que des fichiers
 # =============================================================================
-def tcu(recus, manifeste, cek):
-    """Ce que fait le véhicule : le digest d'abord (sans clé), puis le chiffrement (avec la CEK)."""
-    racine = bytes.fromhex(manifeste[DIGEST.CHAMP])
-    n = manifeste["n_chunks"]
-    # 4. Vérification du digest AVANT tout déchiffrement
-    if len(recus) != n:
-        return f"REJET {DIGEST.NOM} : {len(recus)} chunks reçus au lieu de {n}"
-    err = DIGEST.verifier(recus, {"racine": racine, "digest": racine}, n)
-    if err:
-        return err
-    # 5. Déchiffrement : l'en-tête est reconstruit à partir du manifeste
-    hdr = SimpleNamespace(campaign_id=bytes.fromhex(manifeste["campaign_id"]),
-                          version=manifeste["version"], nonce_prefix=bytes.fromhex(manifeste["nonce_prefix"]),
-                          chunk_size=manifeste["chunk_size"], n_chunks=n, total_len=manifeste["total_len"])
-    try:
-        clair = DECHIFF.decrypt_package(cek, hdr, [c for _, c, _ in recus])
-    except DECHIFF.IntegrityError as e:
-        return f"REJET {CHIFF.NOM_ALGO} : {e}"
-    return "ACCEPTÉ : firmware identique à l'original" if clair == firmware else "ERREUR : firmware différent"
+etape(f"TCU 4 — vérification de la signature (version installée : {INSTALLEE})")
+r = TCU.verifier_signature(sg, n, INSTALLEE, ch, dg, p, c)
+print(f"{r['resultat']} ({r['verification_us_median']:.0f} µs)")
+if r["resultat"] != "ACCEPTÉ":
+    sys.exit("Mise à jour rejetée.")
+manifeste = r["manifeste"]
+racine = bytes.fromhex(manifeste["digest"]["racine"])
+n_attendu = manifeste["chiffrement"]["n_chunks"]
 
+etape("TCU 5 — vérification de chaque chunk avec la racine du manifeste")
+r = TCU.verifier_digest(dg, ch, p, c, racine=racine, n_chunks=n_attendu)
+print(f"{r['resultat']} ({r.get('verification_ms_median', 0):.2f} ms)")
+if r["resultat"] != "ACCEPTÉ":
+    sys.exit("Mise à jour rejetée.")
 
-etape("TCU 4+5 — réception normale")
-(res, t) = chrono(lambda: tcu(diffusion, manifeste, cek))
-print(f"{res}  ({t:.2f} ms pour vérifier + déchiffrer)")
+etape("TCU 6 — déchiffrement")
+r = TCU.dechiffrer(ch, p, c, entete=manifeste["chiffrement"])
+print(f"{r['resultat']} ({r['dechiffrement_ms_median']:.2f} ms) ; firmware identique à l'original : "
+      f"{r['identique_au_firmware']} -> {r['fichier']}")
 
+if a.sans_attaques:
+    sys.exit(0)
+
+# =============================================================================
+#  ATTAQUES (rejouées sur des copies en mémoire des fichiers reçus)
+# =============================================================================
 etape("Attaques")
-k = h.n_chunks // 2
+dossier_m = S.dossier_manifeste(sg, S.nom_manifeste(n, ch, dg, p, c))
+octets = (dossier_m / "manifeste.json").read_bytes()
+sig = (dossier_m / "manifeste.sig").read_bytes()
+VS = tcu_signature(sg)
+pk = VS.charger_cle_publique(S.fichier_cle_publique(sg).read_bytes())
+chunks = S.lire_chunks(S.dossier_chiffres(ch, p, c))
+k = len(chunks) // 2
 
-modifie = list(diffusion)
-b = bytearray(modifie[k][1]); b[10] ^= 1
-modifie[k] = (k, bytes(b), modifie[k][2])
-print(f"  chunk modifié en route (edge/diffuseur)    -> {tcu(modifie, manifeste, cek)}")
 
-# Un véhicule compromis connaît la CEK : il fabrique un chunk dont le TAG est valide.
-faux_clair = os.urandom(a.chunk * KB)
-faux_chiffre = CHIFF.encrypt_chunk(AEAD(cek), h, k, faux_clair)
-try:                                                   # preuve que le tag du faux chunk est VALIDE
-    DECHIFF.decrypt_chunk(AEAD(cek), h, k, faux_chiffre)
-    print("  (le faux chunk passe la vérification AEAD : seule la brique de digest peut le bloquer)")
-except DECHIFF.IntegrityError:
-    pass
-forge = list(diffusion); forge[k] = (k, faux_chiffre, forge[k][2])
-print(f"  faux chunk avec tag valide (CEK volée)     -> {tcu(forge, manifeste, cek)}")
+def sur_signature(nom, data, s, version=INSTALLEE):
+    try:
+        VS.verifier_manifeste(pk, data, s, version)
+        res = "NON détectée !"
+    except (VS.SignatureError, VS.RejeuError) as e:
+        res = f"bloquée par la signature -> {e}"
+    print(f"  {nom:<46} {res}")
 
-if h.n_chunks >= 2:
-    permute = list(diffusion); permute[0], permute[1] = permute[1], permute[0]
-    print(f"  chunks permutés                            -> {tcu(permute, manifeste, cek)}")
-print(f"  chunk manquant                             -> {tcu(diffusion[:-1], manifeste, cek)}")
 
-print(f"\nÀ retenir : le tag AEAD prouve qu'un chunk n'a pas été modifié par quelqu'un SANS la clé ;"
-      f"\nl'empreinte signée ({DIGEST.NOM}) prouve qu'il vient bien de l'OEM, même face à un "
-      f"détenteur de la CEK.")
+def sur_chunks(nom, liste):
+    res = TCU.verifier_digest(dg, ch, p, c, racine=racine, n_chunks=n_attendu, chunks=liste)["resultat"]
+    print(f"  {nom:<46} {'bloquée par le digest -> ' + res if res != 'ACCEPTÉ' else 'NON détectée !'}")
+
+
+faux = json.loads(octets); faux["digest"]["racine"] = os.urandom(32).hex()
+sur_signature("racine du digest remplacée dans le manifeste", OEM.serialiser(faux), sig)
+pirate_sk, _ = oem_signature(sg).generer_cles()
+sur_signature("manifeste signé par un pirate", octets, oem_signature(sg).signer(pirate_sk, octets))
+sur_signature("ancien manifeste rejoué (signature valide)", octets, sig, version=VERSION)
+
+modif = list(chunks); b = bytearray(modif[k]); b[10] ^= 1; modif[k] = bytes(b)
+sur_chunks("chunk modifié en route", modif)
+CH = oem_chiffrement(ch)
+h = S.dict_vers_entete(S.lire_json(S.dossier_chiffres(ch, p, c) / "entete.json"))
+cek = S.fichier_cek(ch, p, c).read_bytes()
+forge = list(chunks); forge[k] = CH.encrypt_chunk(classe_aead(CH)(cek), h, k, os.urandom(c * 1024))
+tag_ok = TCU.dechiffrer(ch, p, c, chunks=forge)["resultat"] == "ACCEPTÉ"
+sur_chunks(f"faux chunk à tag valide (CEK volée){' *' if tag_ok else ''}", forge)
+if len(chunks) >= 2:
+    sur_chunks("chunks permutés", [chunks[1], chunks[0]] + chunks[2:])
+sur_chunks("chunk manquant", chunks[:-1])
+if tag_ok:
+    print("  * ce faux chunk passe le tag AEAD : seul le digest signé peut le bloquer.")
+TCU.dechiffrer(ch, p, c)                     # remet le vrai firmware déchiffré sur le disque

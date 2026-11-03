@@ -5,7 +5,7 @@
 # =============================================================================
 #
 #  Prérequis :  aucun (hashlib fait partie de Python ; il utilise OpenSSL)
-#  Lancer   :  python construction_flat.py      (petite démo)
+#  Lancer   :  python construction_flat.py --chiffrement aes128 --paquet 4 --chunk 64
 #
 #  Rôle dans le protocole (Phase 1, OEM) :
 #     découpage du paquet en chunks -> SHA-256 de chaque chunk -> liste des n
@@ -140,17 +140,11 @@ def list_length(n_chunks: int) -> int:
 
 
 # -----------------------------------------------------------------------------
-#  DÉMO
+#  PROGRAMME : étape OEM lancée seule (lit / écrit les fichiers de donnees/, voir stockage.py)
 # -----------------------------------------------------------------------------
 if __name__ == "__main__":
-    import os
-    paquet = os.urandom(1024 * 1024)                     # 1 MB (des octets aléatoires, comme un paquet chiffré)
-    chunks = split_chunks(paquet, 64 * 1024)
-    liste = build_liste(chunks)
-    digest = root_of(liste)
-    print(f"Paquet            : {len(paquet)} octets en {len(chunks)} chunks de 64 KB")
-    print(f"Liste             : {len(liste)} empreintes de {HASH_LEN} octets")
-    print(f"Digest (manifeste): {digest.hex()}")
-    print(f"Digest en flux    : {'identique' if compute_digest_stream(chunks) == digest else 'DIFFÉRENT !'}")
-    print(f"Liste vide        : {root_of([]).hex()}")
-    print(f"Diffusé en plus   : {len(liste) * HASH_LEN} octets (1 empreinte de 32 o par chunk)")
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))      # OEM/etapes_oem.py
+    from etapes_oem import main_digest
+    main_digest("flat")

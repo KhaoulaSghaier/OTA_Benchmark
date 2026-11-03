@@ -1,0 +1,13 @@
+# Fichiers générés par Python
+__pycache__/
+*.pyc
+
+# Données produites à l'exécution (firmware simulé, chiffrés, CEK, clés, manifestes)
+# -> régénérées par les programmes, et contiennent des clés : jamais dans Git
+donnees/
+
+# Résultats du moniteur de ressources (gardés sur la machine qui mesure)
+resource_monitoring/resultats/
+resource_monitoring/results/
+resource_monitoring/payloads_chiffres/
+resource_monitoring/run_*.sh

@@ -4,7 +4,7 @@
 # =============================================================================
 #
 #  Prérequis :  pip install cryptography
-#  Lancer   :  python dechiffrement.py      (démo : déchiffrement + 5 attaques)
+#  Lancer   :  python dechiffrement.py --paquet 4 --chunk 64
 #
 #  Rôle dans le protocole (Phase 5, véhicule) :
 #     après la vérification du digest (TCU/Verification_hash/), vérification du tag de chaque chunk
@@ -49,7 +49,7 @@ def _aad(h, i: int) -> bytes:
 # -----------------------------------------------------------------------------
 def aes_gcm_dechiffrer(cle: bytes, nonce: bytes, chiffre: bytes, aad: bytes = None) -> bytes:
     """Primitive brute : vérifie le tag puis déchiffre. Lève IntegrityError si le tag est faux.
-    Sert à rejouer les vecteurs de test officiels de GCM (automatisation, étape 1)."""
+    Sert à rejouer les vecteurs de test officiels de GCM (voir verifier_vecteurs.py)."""
     if len(cle) != KEY_LEN:
         raise ValueError(f"{NOM_ALGO} attend une clé de {KEY_LEN} octets")
     if len(nonce) != NONCE_LEN:
@@ -86,34 +86,11 @@ def decrypt_package(cek: bytes, h, chunks: list) -> bytes:
 
 
 # -----------------------------------------------------------------------------
-#  DÉMO (utilise chiffrement.py seulement pour fabriquer un paquet de test)
+#  PROGRAMME : étape TCU lancée seule (lit / écrit les fichiers de donnees/, voir stockage.py)
 # -----------------------------------------------------------------------------
 if __name__ == "__main__":
-    import os
     import sys
-    from dataclasses import replace
     from pathlib import Path
-    RACINE = Path(__file__).resolve().parents[3]        # Projet_OTA/
-    sys.path.insert(0, str(RACINE / "OEM" / "Chiffrement" / Path(__file__).resolve().parent.name))
-    from chiffrement import generate_cek, encrypt_package
-
-    cek = generate_cek()
-    firmware = os.urandom(1024 * 1024)
-    h, ct = encrypt_package(cek, firmware, 16 * 1024, b"OTA-CAMPAIGN-001", version=7)
-
-    assert decrypt_package(cek, h, ct) == firmware
-    print(f"{NOM_ALGO} — déchiffrement : OK, firmware identique à l'original")
-
-    def attaque(nom, chunks, cle=cek, hdr=h):
-        try:
-            decrypt_package(cle, hdr, chunks); print(f"  {nom:<20} NON détectée !")
-        except IntegrityError as e:
-            print(f"  {nom:<20} détectée -> {e}")
-
-    print("Attaques :")
-    modif = list(ct); b = bytearray(modif[3]); b[0] ^= 1; modif[3] = bytes(b)
-    attaque("1 bit modifié", modif)
-    attaque("chunks inversés", [ct[1], ct[0]] + ct[2:])
-    attaque("chunk supprimé", ct[:-1])
-    attaque("mauvaise clé", ct, cle=generate_cek())
-    attaque("rejeu version 6", ct, hdr=replace(h, version=6))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))      # TCU/etapes_tcu.py
+    from etapes_tcu import main_dechiffrement
+    main_dechiffrement("aes128")
