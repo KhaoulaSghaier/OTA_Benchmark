@@ -21,7 +21,7 @@
 #      5. vérification de chaque chunk avec la racine LUE DANS LE MANIFESTE VÉRIFIÉ
 #      6. déchiffrement avec la CEK et l'en-tête du manifeste -> donnees/tcu/firmware/
 #
-#  Toutes les briques se combinent : 3 chiffrements x 3 digests x 2 signatures.
+#  Toutes les briques se combinent : 3 chiffrements x 3 digests x 3 signatures.
 #  Puis des attaques sont rejouées pour montrer quelle brique arrête quoi.
 # =============================================================================
 
