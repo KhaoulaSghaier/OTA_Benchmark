@@ -36,7 +36,7 @@
 #                           avec RESULTS_DIR=resultats/<campagne>
 #     PAQUETS="1 4 16 64"  CHUNKS="4 16 64 256"  ENTREES="10 50 100"
 #     CHIFFREMENTS="aes128 aes256 chacha20"  DIGESTS="merkle chaine flat"
-#     SIGNATURES="ecdsa_p256 ed25519"  DIGEST_SUR=aes128
+#     SIGNATURES="ecdsa_p256 ed25519 rsa_3072"  DIGEST_SUR=aes128
 #     REPETER=1             opérations par exécution (chiffrement, digest)
 #     REPETER_SIGNATURE=1000 signatures / vérifications par exécution (une seule dure ~0,05 ms)
 #     PYTHON=python3
@@ -50,7 +50,7 @@ PY="${PYTHON:-python3}"
 ETAPES="${ETAPES:-chiffrement dechiffrement digest verification_digest signature verification_signature}"
 CHIFFREMENTS="${CHIFFREMENTS:-aes128 aes256 chacha20}"
 DIGESTS="${DIGESTS:-merkle chaine flat}"
-SIGNATURES="${SIGNATURES:-ecdsa_p256 ed25519}"
+SIGNATURES="${SIGNATURES:-ecdsa_p256 ed25519 rsa_3072}"
 PAQUETS="${PAQUETS:-1 4 16 64}"
 CHUNKS="${CHUNKS:-4 16 64 256}"
 ENTREES="${ENTREES:-10 50 100}"
@@ -65,7 +65,7 @@ DONNEES="${OTA_DONNEES:-$RACINE/donnees}"
 dossier_chiff() { case "$1" in aes128) echo Aes128;; aes256) echo Aes256;; chacha20) echo Chacha20Poly1305;; esac; }
 dossier_dig()   { case "$1" in merkle) echo MerkleTree;; chaine) echo ChaineHash;; flat) echo FlatHashList;; esac; }
 suffixe_dig()   { case "$1" in merkle) echo merkle;; chaine) echo chaine;; flat) echo flat;; esac; }
-dossier_sig()   { case "$1" in ecdsa_p256) echo EcdsaP256;; ed25519) echo Ed25519;; esac; }
+dossier_sig()   { case "$1" in ecdsa_p256) echo EcdsaP256;; ed25519) echo Ed25519;; rsa_3072) echo Rsa3072;; esac; }
 veut()          { [[ " $ETAPES " == *" $1 "* ]]; }
 
 prog_chiff()  { echo "$RACINE/OEM/Chiffrement/$(dossier_chiff "$1")/chiffrement.py"; }
