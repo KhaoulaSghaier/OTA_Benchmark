@@ -16,12 +16,12 @@
 #         Chiffrement/            chiffrement.py           Aes128/ Aes256/ Chacha20Poly1305/
 #         Hash/                   construction_*.py        MerkleTree/ ChaineHash/ FlatHashList/
 #         Signature/              manifeste.py (format commun) + <Algo>/signature.py
-#                                                          EcdsaP256/ Ed25519/
+#                                                          EcdsaP256/ Ed25519/ Rsa3072/
 #       TCU/                      <- côté véhicule
 #         etapes_tcu.py           programmes des étapes TCU (lisent donnees/)
 #         Dechiffrement/          dechiffrement.py         Aes128/ Aes256/ Chacha20Poly1305/
 #         Verification_hash/      verification_*.py        MerkleTree/ ChaineHash/ FlatHashList/
-#         Verification_signature/ <Algo>/verification_signature.py   EcdsaP256/ Ed25519/
+#         Verification_signature/ <Algo>/verification_signature.py   EcdsaP256/ Ed25519/ Rsa3072/
 #       resource_monitoring/      moniteur de ressources de David + lancer_campagnes.sh
 #       donnees/                  fichiers produits à l'exécution (ignoré par Git)
 #
@@ -103,13 +103,15 @@ BRIQUES_SIGNATURE = {
                    "TCU/Verification_signature/EcdsaP256/verification_signature.py"),
     "ed25519":    ("OEM/Signature/Ed25519/signature.py",
                    "TCU/Verification_signature/Ed25519/verification_signature.py"),
+    "rsa_3072":   ("OEM/Signature/Rsa3072/signature.py",
+                   "TCU/Verification_signature/Rsa3072/verification_signature.py"),
 }
 
 NOMS_ALGO = {  # nom court -> libellé lisible (messages et rapports)
     "aes128": "AES-128-GCM", "aes256": "AES-256-GCM", "chacha20": "ChaCha20-Poly1305",
     "merkle": "Merkle tree SHA-256", "chaine": "Chaîne de hachage SHA-256",
     "flat": "Liste plate de hachages SHA-256",
-    "ecdsa_p256": "ECDSA P-256", "ed25519": "Ed25519",
+    "ecdsa_p256": "ECDSA P-256", "ed25519": "Ed25519", "rsa_3072": "RSA-3072",
 }
 
 

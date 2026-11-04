@@ -11,7 +11,7 @@ Les programmes ne se parlent pas en mémoire : ils s'échangent des **fichiers**
 |---|---|---|
 | Chiffrement | `OEM/Chiffrement/<Aes128\|Aes256\|Chacha20Poly1305>/chiffrement.py` → dossier des chiffrés + CEK | `TCU/Dechiffrement/<Algo>/dechiffrement.py` |
 | Digest | `OEM/Hash/<MerkleTree\|ChaineHash\|FlatHashList>/construction_*.py` → racine + preuves | `TCU/Verification_hash/<Digest>/verification_*.py` |
-| Signature | `OEM/Signature/<EcdsaP256\|Ed25519>/signature.py` → manifeste signé | `TCU/Verification_signature/<Algo>/verification_signature.py` |
+| Signature | `OEM/Signature/<EcdsaP256\|Ed25519\|Rsa3072>/signature.py` → manifeste signé | `TCU/Verification_signature/<Algo>/verification_signature.py` |
 
 - `config.py` : paramètres du document (paquets, chunks, nombre d'entrées) et registre des briques.
 - `stockage.py` : emplacement des fichiers échangés (seule dépendance commune OEM / TCU).
