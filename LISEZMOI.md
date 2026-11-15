@@ -69,3 +69,14 @@ Résultats : `resource_monitoring/resultats/<etape>/<algo>/<paramètres>/` (form
 Graphiques du moniteur désactivés par défaut (lents) : `AUTO_GRAPHS=1` pour les créer.
 Sous WSL, travailler dans `~/` plutôt que dans `/mnt/c/` (écriture des chunks beaucoup plus rapide).
 Prérequis : `pip install cryptography psutil numpy matplotlib` (+ `util-linux` pour `flock`).
+
+## CP-ABE (ciblage des véhicules) : BSW07, Waters11, AC17 = FAME
+
+Brique ajoutée dans `OEM/CPABE/` et `TCU/CPABE/` (Setup, KeyGen, Encrypt côté OEM ; Decrypt côté TCU),
+avec la bibliothèque Charm-Crypto (Linux / WSL seulement). Mode d'emploi complet : `LISEZMOI_CPABE.md`.
+
+```bash
+./installer_cpabe_linux.sh                     # une fois : PBC + Charm-Crypto
+python3 tester_cpabe.py                        # autorisé accepté, non autorisé refusé
+cd resource_monitoring && ./lancer_campagnes_cpabe.sh && python3 resumer_resultats.py
+```
