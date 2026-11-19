@@ -1,4 +1,4 @@
-# Brique CP-ABE : BSW07, Waters11 et AC17 (= FAME)
+# Brique CP-ABE : BSW07, Waters11, AC17 (= FAME) et FABEO
 
 CP-ABE sert à **cibler les véhicules**. Il ne chiffre pas le firmware, seulement la clé CEK
 (enveloppe numérique, comme dans La Manna et al. 2021) :
@@ -14,9 +14,11 @@ TCU  : CP-ABE.Decrypt(PK, chiffre, SK_véhicule) -> R -> k -> CEK   (refus si la
 | BSW07 (Bethencourt-Sahai-Waters 2007) | `OEM/CPABE/Bsw07/`, `TCU/CPABE/Bsw07/` | schéma historique, celui du toolkit de La Manna 2021 |
 | Waters11 (Waters 2011, LSSS) | `OEM/CPABE/Waters11/`, `TCU/CPABE/Waters11/` | univers d'attributs borné (32 attributs numérotés 1..32) |
 | AC17 = FAME (Agrawal-Chase, CCS 2017) | `OEM/CPABE/Ac17/`, `TCU/CPABE/Ac17/` | **AC17 et FAME sont le même schéma** (pas un 4e algorithme) |
+| FABEO (Riepel-Wee, CCS 2022) | `OEM/CPABE/Fabeo/`, `TCU/CPABE/Fabeo/` | le plus récent ; code des auteurs dans `cpabe_fabeo.py` |
 
-Les implémentations viennent de **Charm-Crypto 0.62** (versions « asymétriques » écrites par S. Agrawal,
-l'auteur de FAME). Chaque opération est un **programme séparé**, que le moniteur de David peut mesurer seul :
+Les implémentations de BSW07, Waters11 et AC17 viennent de **Charm-Crypto 0.62** (versions « asymétriques »
+écrites par S. Agrawal, l'auteur de FAME). FABEO vient du dépôt des auteurs
+(https://github.com/DoreenRiepel/FABEO, licence MIT), repris tel quel dans `cpabe_fabeo.py`. Chaque opération est un **programme séparé**, que le moniteur de David peut mesurer seul :
 
 | Opération | Programme | Qui |
 |---|---|---|
@@ -25,7 +27,7 @@ l'auteur de FAME). Chaque opération est un **programme séparé**, que le monit
 | Encryption | `OEM/CPABE/<Algo>/chiffrement_cpabe.py --feuilles N` | OEM, à chaque campagne |
 | Decryption | `TCU/CPABE/<Algo>/dechiffrement_cpabe.py --feuilles N [--profil non_autorise]` | véhicule |
 
-Fichiers ajoutés à la racine : `cpabe_commun.py` (sérialisation, politique, chemins, sans secret),
+Fichiers ajoutés à la racine : `cpabe_commun.py` (sérialisation, politique, chemins, sans secret), `cpabe_fabeo.py` (schéma FABEO),
 `tester_cpabe.py`, `installer_cpabe_linux.sh`, et `resource_monitoring/lancer_campagnes_cpabe.sh`.
 **Aucun fichier existant n'est modifié.**
 
@@ -42,7 +44,7 @@ puis `pip install charm-crypto-framework`. Windows natif n'est pas supporté par
 ## 2. Vérifier que tout marche
 
 ```bash
-python3 tester_cpabe.py                         # BN254, feuilles 1 5 10 20 30 (~30 s)
+python3 tester_cpabe.py                         # BN254, 4 algorithmes, feuilles 1 5 10 20 30 (~40 s)
 python3 tester_cpabe.py --courbes SS512 BN254 MNT224
 ```
 
@@ -72,7 +74,8 @@ déchiffrement : toutes les feuilles servent. La clé du véhicule a N attributs
 cd resource_monitoring
 chmod +x run_experiments.sh lancer_campagnes_cpabe.sh
 QUICK=1 REPETITIONS=1 ./lancer_campagnes_cpabe.sh     # essai rapide (5 feuilles)
-./lancer_campagnes_cpabe.sh                           # 3 algos x feuilles 1 5 10 20 30, BN254
+./lancer_campagnes_cpabe.sh                           # 4 algos x feuilles 1 5 10 20 30, BN254
+ALGOS_CPABE="fabeo" COURBES="BN254 SS512" ./lancer_campagnes_cpabe.sh   # FABEO seul
 COURBES="SS512 BN254" ./lancer_campagnes_cpabe.sh     # comparer aussi la courbe de La Manna 2021
 python3 resumer_resultats.py                          # un CSV avec toutes les mesures
 ```
@@ -95,6 +98,7 @@ Les tailles `*_octets` comptent les éléments de groupe compressés (ce qu'un f
 | BSW07 | 5 éléments | 2n + 1 | 2n + 1 + 1 GT | 2n + 1 |
 | Waters11 | 34 + 2 (dépend de l'univers, pas de n) | n + 2 | 2n + 1 + 1 GT | n + 2 |
 | AC17 / FAME (d = 2) | 5 éléments | 3n + 6 | 3n + 3 + 1 GT | **6, constant** |
+| FABEO | 3 éléments | n + 2 | n + 2 + 1 GT | **3, constant** |
 
 ## 6. Limites à dire honnêtement
 
@@ -104,13 +108,14 @@ Les tailles `*_octets` comptent les éléments de groupe compressés (ce qu'un f
   Ce n'est pas une propriété des schémas ; à signaler si les temps BN254 paraissent élevés.
 - SS512 ≈ 80 bits de sécurité (celle de La Manna 2021, insuffisante aujourd'hui) ;
   BN254 ≈ 100 bits après les attaques exTNFS (128 bits annoncés à l'origine) ; MNT224 du même ordre.
+- FABEO est prouvé dans le modèle du groupe générique (+ oracle aléatoire), AC17 sous l'hypothèse standard DLIN.
 - Pas encore fait : révocation des clés, intégration dans `pipeline_ota.py`
   (la CEK de `donnees/canal_cle/` reste stockée en clair, solution provisoire en attendant CP-ABE).
 
 ## 7. Git
 
 ```bash
-git add cpabe_commun.py tester_cpabe.py installer_cpabe_linux.sh LISEZMOI_CPABE.md \
+git add cpabe_commun.py cpabe_fabeo.py tester_cpabe.py installer_cpabe_linux.sh LISEZMOI_CPABE.md \
         OEM/CPABE TCU/CPABE resource_monitoring/lancer_campagnes_cpabe.sh
 git status          # vérifier : ni donnees/, ni resultats/, ni *.zip
 ```

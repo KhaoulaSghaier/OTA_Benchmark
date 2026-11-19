@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  CAMPAGNES DE MESURE CP-ABE — BSW07, Waters11, AC17 (= FAME)
+#  CAMPAGNES DE MESURE CP-ABE — BSW07, Waters11, AC17 (= FAME), FABEO
 #  chaque opération SÉPARÉMENT, avec le moniteur de ressources de David
 # =============================================================================
 #
@@ -8,7 +8,8 @@
 #  Charm-Crypto (../installer_cpabe_linux.sh) :
 #     chmod +x run_experiments.sh lancer_campagnes_cpabe.sh
 #     QUICK=1 REPETITIONS=1 ./lancer_campagnes_cpabe.sh      # essai rapide (5 feuilles)
-#     ./lancer_campagnes_cpabe.sh                            # 3 algos x feuilles 1 5 10 20 30
+#     ./lancer_campagnes_cpabe.sh                            # 4 algos x feuilles 1 5 10 20 30
+#     ALGOS_CPABE="fabeo" COURBES="BN254 SS512" ./lancer_campagnes_cpabe.sh   # FABEO seul
 #     ALGOS_CPABE="ac17" COURBES="SS512 BN254" ./lancer_campagnes_cpabe.sh
 #     python3 resumer_resultats.py                           # CSV avec toutes les mesures
 #
@@ -30,7 +31,7 @@
 #  Variables (toutes facultatives) :
 #     REPETITIONS=5  SAMPLE_INTERVAL=0.1  AUTO_GRAPHS=0
 #     ETAPES_CPABE="setup keygen chiffrement dechiffrement"
-#     ALGOS_CPABE="bsw07 waters11 ac17"   COURBES="BN254"   FEUILLES="1 5 10 20 30"
+#     ALGOS_CPABE="bsw07 waters11 ac17 fabeo"   COURBES="BN254"   FEUILLES="1 5 10 20 30"
 #     REPETER_CPABE=20      opérations par exécution (une opération dure de 5 ms à 1,5 s :
 #                           le moniteur échantillonne toutes les 0,1 s)
 #     PYTHON=python3
@@ -44,7 +45,7 @@ RACINE="$(cd -- "$DIR/.." && pwd)"
 
 PY="${PYTHON:-python3}"
 ETAPES_CPABE="${ETAPES_CPABE:-setup keygen chiffrement dechiffrement}"
-ALGOS_CPABE="${ALGOS_CPABE:-bsw07 waters11 ac17}"
+ALGOS_CPABE="${ALGOS_CPABE:-bsw07 waters11 ac17 fabeo}"
 COURBES="${COURBES:-BN254}"
 FEUILLES="${FEUILLES:-1 5 10 20 30}"
 REPETER_CPABE="${REPETER_CPABE:-20}"
@@ -55,7 +56,7 @@ RESULTATS="${RESULTATS:-$DIR/resultats}"
 "$PY" -c "import charm.toolbox.pairinggroup" 2>/dev/null || {
   echo "ERREUR : Charm-Crypto n'est pas installé pour $PY. Lancer d'abord ../installer_cpabe_linux.sh" >&2; exit 2; }
 
-dossier_algo() { case "$1" in bsw07) echo Bsw07;; waters11) echo Waters11;; ac17) echo Ac17;;
+dossier_algo() { case "$1" in bsw07) echo Bsw07;; waters11) echo Waters11;; ac17) echo Ac17;; fabeo) echo Fabeo;;
                  *) echo "algorithme CP-ABE inconnu : $1" >&2; exit 2;; esac; }
 veut()         { [[ " $ETAPES_CPABE " == *" $1 "* ]]; }
 

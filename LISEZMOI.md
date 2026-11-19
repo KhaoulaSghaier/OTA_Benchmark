@@ -70,7 +70,7 @@ Graphiques du moniteur désactivés par défaut (lents) : `AUTO_GRAPHS=1` pour l
 Sous WSL, travailler dans `~/` plutôt que dans `/mnt/c/` (écriture des chunks beaucoup plus rapide).
 Prérequis : `pip install cryptography psutil numpy matplotlib` (+ `util-linux` pour `flock`).
 
-## CP-ABE (ciblage des véhicules) : BSW07, Waters11, AC17 = FAME
+## CP-ABE (ciblage des véhicules) : BSW07, Waters11, AC17 = FAME, FABEO
 
 Brique ajoutée dans `OEM/CPABE/` et `TCU/CPABE/` (Setup, KeyGen, Encrypt côté OEM ; Decrypt côté TCU),
 avec la bibliothèque Charm-Crypto (Linux / WSL seulement). Mode d'emploi complet : `LISEZMOI_CPABE.md`.

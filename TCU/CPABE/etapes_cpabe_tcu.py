@@ -28,7 +28,7 @@ sys.path.insert(0, str(RACINE))
 import stockage as S                                       # noqa: E402
 import cpabe_commun as C                                   # noqa: E402
 
-DOSSIERS = {"bsw07": "Bsw07", "waters11": "Waters11", "ac17": "Ac17"}
+DOSSIERS = {"bsw07": "Bsw07", "waters11": "Waters11", "ac17": "Ac17", "fabeo": "Fabeo"}
 
 
 def dechiffrer(algo: str, courbe: str, n: int, profil: str = "autorise", repeter: int = 1) -> dict:

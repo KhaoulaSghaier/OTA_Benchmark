@@ -3,7 +3,7 @@
 #  ÉTAPES CP-ABE CÔTÉ OEM / AUTORITÉ — programmes lancés séparément
 # =============================================================================
 #
-#  Trois programmes par algorithme (BSW07, Waters11, AC17 = FAME), chacun mesurable
+#  Trois programmes par algorithme (BSW07, Waters11, AC17 = FAME, FABEO), chacun mesurable
 #  seul par le moniteur de ressources (CPU, mémoire) :
 #
 #     python OEM/CPABE/<Algo>/setup.py              --courbe BN254
@@ -52,7 +52,7 @@ def _charger_pk_msk(algo, courbe, schema, group):
     return pk, msk
 
 
-DOSSIERS = {"bsw07": "Bsw07", "waters11": "Waters11", "ac17": "Ac17"}
+DOSSIERS = {"bsw07": "Bsw07", "waters11": "Waters11", "ac17": "Ac17", "fabeo": "Fabeo"}
 
 
 # -----------------------------------------------------------------------------

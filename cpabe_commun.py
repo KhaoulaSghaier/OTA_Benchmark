@@ -18,6 +18,7 @@
 #     bsw07     Bethencourt-Sahai-Waters 2007 (arbre d'accès, schéma historique)
 #     waters11  Waters 2011 (matrice LSSS, « petit univers » : attributs = entiers)
 #     ac17      Agrawal-Chase 2017 = FAME (CCS 2017). AC17 et FAME sont LE MÊME schéma.
+#     fabeo     Riepel-Wee 2022 = FABEO (CCS 2022), code des auteurs : cpabe_fabeo.py
 #
 #  Courbes (--courbe) : SS512 (symétrique, ~80 bits, celle de La Manna 2021),
 #                       MNT224 (asymétrique), BN254 (asymétrique, défaut).
@@ -69,6 +70,8 @@ ALGOS = {
                  "charm.schemes.abenc.waters11", "Waters11", {"uni_size": UNIVERS}),
     "ac17":     ("CP-ABE AC17 / FAME (Agrawal-Chase 2017)",
                  "charm.schemes.abenc.ac17", "AC17CPABE", {"assump_size": 2}),
+    "fabeo":    ("CP-ABE FABEO (Riepel-Wee 2022)",
+                 "cpabe_fabeo", "FABEO22CPABE", {}),
 }
 
 

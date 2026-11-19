@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # =============================================================================
-#  TEST DE LA BRIQUE CP-ABE (BSW07, Waters11, AC17 = FAME)
+#  TEST DE LA BRIQUE CP-ABE (BSW07, Waters11, AC17 = FAME, FABEO)
 # =============================================================================
 #
 #     python3 tester_cpabe.py                       # BN254, feuilles 1 5 10 20 30
@@ -27,7 +27,7 @@ from pathlib import Path
 ap = argparse.ArgumentParser(description="Test de la brique CP-ABE")
 ap.add_argument("--courbes", nargs="+", default=["BN254"])
 ap.add_argument("--feuilles", nargs="+", type=int, default=[1, 5, 10, 20, 30])
-ap.add_argument("--algos", nargs="+", default=["bsw07", "waters11", "ac17"])
+ap.add_argument("--algos", nargs="+", default=["bsw07", "waters11", "ac17", "fabeo"])
 a = ap.parse_args()
 
 TMP = tempfile.mkdtemp(prefix="ota_cpabe_test_")
