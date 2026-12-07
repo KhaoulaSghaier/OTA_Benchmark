@@ -1,0 +1,15 @@
+Autorité — Setup CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur MNT224
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : MNT224
+  cle_publique_octets         : 591
+  cle_publique_fichier_octets : 646
+  cle_maitre_octets           : 313
+  cle_maitre_fichier_octets   : 401
+  repetitions                 : 20
+  setup_ms_median             : 16.319
+  setup_ms_min                : 15.812
+  setup_ms_max                : 16.884
+  debit_ops_par_s_median      : 61.280
+  memoire_max_Mo              : 27.220
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "MNT224", "cle_publique_octets": 591, "cle_publique_fichier_octets": 646, "cle_maitre_octets": 313, "cle_maitre_fichier_octets": 401, "repetitions": 20, "setup_ms_median": 16.31865850004033, "setup_ms_min": 15.81236599940894, "setup_ms_max": 16.884161999769276, "debit_ops_par_s_median": 61.27954696751137, "memoire_max_Mo": 27.22}

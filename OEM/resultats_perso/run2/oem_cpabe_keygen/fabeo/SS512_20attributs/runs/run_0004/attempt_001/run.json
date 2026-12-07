@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-28T14:39:56.189+00:00",
+  "end_utc": "2026-11-28T14:39:57.295+00:00",
+  "run_id": 4,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/CPABE/Fabeo/generation_cle.py",
+    "--courbe",
+    "SS512",
+    "--attributs",
+    "20",
+    "--repeter",
+    "20"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 1.1055797410008381,
+  "user_s": 1.059322,
+  "sys_s": 0.031979,
+  "samples_recorded": 11,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

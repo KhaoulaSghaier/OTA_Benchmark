@@ -1,0 +1,15 @@
+Autorité — Setup CP-ABE FABEO (Riepel-Wee 2022) sur SS512
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : SS512
+  cle_publique_octets         : 258
+  cle_publique_fichier_octets : 304
+  cle_maitre_octets           : 20
+  cle_maitre_fichier_octets   : 37
+  repetitions                 : 20
+  setup_ms_median             : 1.939
+  setup_ms_min                : 1.894
+  setup_ms_max                : 2.036
+  debit_ops_par_s_median      : 515.813
+  memoire_max_Mo              : 27.110
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "SS512", "cle_publique_octets": 258, "cle_publique_fichier_octets": 304, "cle_maitre_octets": 20, "cle_maitre_fichier_octets": 37, "repetitions": 20, "setup_ms_median": 1.9386880003366969, "setup_ms_min": 1.8942889992104028, "setup_ms_max": 2.0355869992272346, "debit_ops_par_s_median": 515.8127557535444, "memoire_max_Mo": 27.11}

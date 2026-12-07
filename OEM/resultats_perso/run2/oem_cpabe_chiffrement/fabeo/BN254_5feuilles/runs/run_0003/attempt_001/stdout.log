@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE FABEO (Riepel-Wee 2022) sur BN254 : politique de 5 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : BN254
+  n_feuilles                  : 5
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 679
+  chiffre_abe_fichier_octets  : 828
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 888
+  enveloppe_ms_median         : 15.888
+  repetitions                 : 20
+  chiffrement_ms_median       : 16.102
+  chiffrement_ms_min          : 15.776
+  chiffrement_ms_max          : 19.709
+  debit_ops_par_s_median      : 62.106
+  memoire_max_Mo              : 32.490
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "BN254", "n_feuilles": 5, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 679, "chiffre_abe_fichier_octets": 828, "cek_enveloppee_octets": 60, "surcout_total_octets": 888, "enveloppe_ms_median": 15.88846000004196, "repetitions": 20, "chiffrement_ms_median": 16.101559499929863, "chiffrement_ms_min": 15.77618099963729, "chiffrement_ms_max": 19.7085909994712, "debit_ops_par_s_median": 62.10578546782105, "memoire_max_Mo": 32.49}

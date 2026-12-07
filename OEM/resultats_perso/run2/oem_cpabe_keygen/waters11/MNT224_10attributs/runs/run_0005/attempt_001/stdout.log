@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE Waters11 (Waters 2011, LSSS) sur MNT224 : 10 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : MNT224
+  n_attributs                 : 10
+  attributs                   : 1 2 3 4 5 6 7 8 9 10
+  cle_secrete_octets          : 404
+  cle_secrete_fichier_octets  : 592
+  repetitions                 : 20
+  keygen_ms_median            : 8.097
+  keygen_ms_min               : 7.923
+  keygen_ms_max               : 8.321
+  debit_ops_par_s_median      : 123.505
+  memoire_max_Mo              : 27.160
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "MNT224", "n_attributs": 10, "attributs": "1 2 3 4 5 6 7 8 9 10", "cle_secrete_octets": 404, "cle_secrete_fichier_octets": 592, "repetitions": 20, "keygen_ms_median": 8.096867999938695, "keygen_ms_min": 7.923483000013221, "keygen_ms_max": 8.32108699978562, "debit_ops_par_s_median": 123.50454521520808, "memoire_max_Mo": 27.16}

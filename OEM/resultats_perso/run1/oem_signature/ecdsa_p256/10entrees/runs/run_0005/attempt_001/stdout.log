@@ -1,0 +1,12 @@
+OEM — signature ECDSA P-256 : manifeste de 10 entrées
+  etape                   : oem_signature
+  algo                    : ECDSA P-256 (SHA-256)
+  n_entrees               : 10
+  version                 : 1
+  repetitions             : 1000
+  signature_us_median     : 22.974
+  manifeste_octets        : 1936
+  signature_octets        : 72
+  cle_publique_octets     : {'brute': 65, 'compressee': 33, 'der': 91}
+  dossier                 : /home/walid/projet-s3/ota-bench/code/donnees/oem/manifestes/ecdsa_p256/10entrees
+RESULTAT {"etape": "oem_signature", "algo": "ECDSA P-256 (SHA-256)", "n_entrees": 10, "version": 1, "repetitions": 1000, "signature_us_median": 22.973999875830486, "manifeste_octets": 1936, "signature_octets": 72, "cle_publique_octets": {"brute": 65, "compressee": 33, "der": 91}, "dossier": "/home/walid/projet-s3/ota-bench/code/donnees/oem/manifestes/ecdsa_p256/10entrees"}

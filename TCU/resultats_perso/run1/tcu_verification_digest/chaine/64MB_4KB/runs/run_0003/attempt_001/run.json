@@ -1,0 +1,27 @@
+{
+  "start_utc": "2026-11-28T13:42:07.691+00:00",
+  "end_utc": "2026-11-28T13:42:08.096+00:00",
+  "run_id": 3,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/TCU/Verification_hash/ChaineHash/verification_chaine.py",
+    "--chiffrement",
+    "aes128",
+    "--paquet",
+    "64",
+    "--chunk",
+    "4",
+    "--repeter",
+    "1"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 0.40467035800065787,
+  "user_s": 0.24581299999999998,
+  "sys_s": 0.15462399999999998,
+  "samples_recorded": 4,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

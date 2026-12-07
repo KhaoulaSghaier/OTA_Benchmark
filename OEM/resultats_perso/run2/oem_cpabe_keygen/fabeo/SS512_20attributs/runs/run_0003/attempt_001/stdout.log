@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE FABEO (Riepel-Wee 2022) sur SS512 : 20 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : SS512
+  n_attributs                 : 20
+  attributs                   : 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+  cle_secrete_octets          : 1430
+  cle_secrete_fichier_octets  : 1784
+  repetitions                 : 20
+  keygen_ms_median            : 47.169
+  keygen_ms_min               : 46.468
+  keygen_ms_max               : 48.417
+  debit_ops_par_s_median      : 21.201
+  memoire_max_Mo              : 27.110
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "SS512", "n_attributs": 20, "attributs": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20", "cle_secrete_octets": 1430, "cle_secrete_fichier_octets": 1784, "repetitions": 20, "keygen_ms_median": 47.16854100024648, "keygen_ms_min": 46.467620000839815, "keygen_ms_max": 48.41703400052211, "debit_ops_par_s_median": 21.200570948225312, "memoire_max_Mo": 27.11}

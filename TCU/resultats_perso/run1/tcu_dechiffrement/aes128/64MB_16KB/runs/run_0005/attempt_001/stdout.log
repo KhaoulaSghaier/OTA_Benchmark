@@ -1,0 +1,14 @@
+TCU — déchiffrement AES-128-GCM : paquet 64 MB, chunks 16 KB
+  etape                   : tcu_dechiffrement
+  algo                    : AES-128-GCM
+  paquet_MB               : 64
+  chunk_KB                : 16
+  n_chunks                : 4096
+  repetitions             : 1
+  dechiffrement_ms_median : 84.772
+  debit_MBps              : 754.965
+  ecriture_ms             : 22.247
+  identique_au_firmware   : True
+  resultat                : ACCEPTÉ
+  fichier                 : /home/walid/projet-s3/ota-bench/code/donnees/tcu/firmware/aes128/64MB_16KB.bin
+RESULTAT {"etape": "tcu_dechiffrement", "algo": "AES-128-GCM", "paquet_MB": 64, "chunk_KB": 16, "n_chunks": 4096, "repetitions": 1, "dechiffrement_ms_median": 84.77209500051686, "debit_MBps": 754.9654163862506, "ecriture_ms": 22.246597000048496, "identique_au_firmware": true, "resultat": "ACCEPTÉ", "fichier": "/home/walid/projet-s3/ota-bench/code/donnees/tcu/firmware/aes128/64MB_16KB.bin"}

@@ -1,0 +1,15 @@
+OEM — Chaîne de hachage SHA-256 sur aes128 : paquet 4 MB, chunks 16 KB
+  etape                   : oem_digest
+  algo                    : Chaîne de hachage SHA-256
+  chiffrement             : aes128
+  paquet_MB               : 4
+  chunk_KB                : 16
+  n_chunks                : 256
+  repetitions             : 1
+  construction_ms_median  : 2.551
+  debit_MBps              : 1568.273
+  racine_octets           : 32
+  preuves_octets          : 8192
+  preuves_pct_paquet      : 0.195
+  dossier                 : /home/walid/projet-s3/ota-bench/code/donnees/oem/digest/chaine/aes128/4MB_16KB
+RESULTAT {"etape": "oem_digest", "algo": "Chaîne de hachage SHA-256", "chiffrement": "aes128", "paquet_MB": 4, "chunk_KB": 16, "n_chunks": 256, "repetitions": 1, "construction_ms_median": 2.5505760004307376, "debit_MBps": 1568.2732054737776, "racine_octets": 32, "preuves_octets": 8192, "preuves_pct_paquet": 0.1953125, "dossier": "/home/walid/projet-s3/ota-bench/code/donnees/oem/digest/chaine/aes128/4MB_16KB"}

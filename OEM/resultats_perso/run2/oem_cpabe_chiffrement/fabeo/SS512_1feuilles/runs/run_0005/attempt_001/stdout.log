@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE FABEO (Riepel-Wee 2022) sur SS512 : politique de 1 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : SS512
+  n_feuilles                  : 1
+  porte                       : and
+  politique                   : 1
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 323
+  chiffre_abe_fichier_octets  : 400
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 460
+  enveloppe_ms_median         : 7.851
+  repetitions                 : 20
+  chiffrement_ms_median       : 8.241
+  chiffrement_ms_min          : 8.009
+  chiffrement_ms_max          : 10.211
+  debit_ops_par_s_median      : 121.338
+  memoire_max_Mo              : 32.360
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "SS512", "n_feuilles": 1, "porte": "and", "politique": "1", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 323, "chiffre_abe_fichier_octets": 400, "cek_enveloppee_octets": 60, "surcout_total_octets": 460, "enveloppe_ms_median": 7.8507455000362825, "repetitions": 20, "chiffrement_ms_median": 8.241467500283761, "chiffrement_ms_min": 8.009346000108053, "chiffrement_ms_max": 10.210829000243393, "debit_ops_par_s_median": 121.3376137157089, "memoire_max_Mo": 32.36}

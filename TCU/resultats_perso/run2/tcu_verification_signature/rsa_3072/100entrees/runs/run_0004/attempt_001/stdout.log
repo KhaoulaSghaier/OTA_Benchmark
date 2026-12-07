@@ -1,0 +1,10 @@
+TCU — vérification RSA-3072 : manifeste de 100 entrées
+  etape                   : tcu_verification_signature
+  algo                    : RSA-3072 PSS (SHA-256)
+  n_entrees               : 100
+  repetitions             : 1000
+  verification_us_median  : 45.347
+  manifeste_octets        : 16385
+  signature_octets        : 384
+  resultat                : ACCEPTÉ
+RESULTAT {"etape": "tcu_verification_signature", "algo": "RSA-3072 PSS (SHA-256)", "n_entrees": 100, "repetitions": 1000, "verification_us_median": 45.34700019576121, "manifeste_octets": 16385, "signature_octets": 384, "resultat": "ACCEPTÉ"}

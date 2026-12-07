@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE Waters11 (Waters 2011, LSSS) sur BN254 : politique de 20 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : BN254
+  n_feuilles                  : 20
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 2409
+  chiffre_abe_fichier_octets  : 3047
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 3107
+  enveloppe_ms_median         : 54.007
+  repetitions                 : 20
+  chiffrement_ms_median       : 54.648
+  chiffrement_ms_min          : 52.891
+  chiffrement_ms_max          : 56.896
+  debit_ops_par_s_median      : 18.299
+  memoire_max_Mo              : 37.790
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "BN254", "n_feuilles": 20, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 2409, "chiffre_abe_fichier_octets": 3047, "cek_enveloppee_octets": 60, "surcout_total_octets": 3107, "enveloppe_ms_median": 54.00729099983437, "repetitions": 20, "chiffrement_ms_median": 54.64837449994775, "chiffrement_ms_min": 52.89092500015613, "chiffrement_ms_max": 56.896013999903516, "debit_ops_par_s_median": 18.298805941628807, "memoire_max_Mo": 37.79}

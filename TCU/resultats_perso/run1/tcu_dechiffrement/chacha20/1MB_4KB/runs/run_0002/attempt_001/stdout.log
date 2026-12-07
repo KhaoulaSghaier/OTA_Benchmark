@@ -1,0 +1,14 @@
+TCU — déchiffrement ChaCha20-Poly1305 : paquet 1 MB, chunks 4 KB
+  etape                   : tcu_dechiffrement
+  algo                    : ChaCha20-Poly1305
+  paquet_MB               : 1
+  chunk_KB                : 4
+  n_chunks                : 256
+  repetitions             : 1
+  dechiffrement_ms_median : 2.348
+  debit_MBps              : 425.901
+  ecriture_ms             : 1.353
+  identique_au_firmware   : True
+  resultat                : ACCEPTÉ
+  fichier                 : /home/walid/projet-s3/ota-bench/code/donnees/tcu/firmware/chacha20/1MB_4KB.bin
+RESULTAT {"etape": "tcu_dechiffrement", "algo": "ChaCha20-Poly1305", "paquet_MB": 1, "chunk_KB": 4, "n_chunks": 256, "repetitions": 1, "dechiffrement_ms_median": 2.3479609999412787, "debit_MBps": 425.9014523771943, "ecriture_ms": 1.3527300006899168, "identique_au_firmware": true, "resultat": "ACCEPTÉ", "fichier": "/home/walid/projet-s3/ota-bench/code/donnees/tcu/firmware/chacha20/1MB_4KB.bin"}

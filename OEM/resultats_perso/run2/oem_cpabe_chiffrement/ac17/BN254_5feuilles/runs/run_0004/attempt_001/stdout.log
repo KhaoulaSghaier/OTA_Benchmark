@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur BN254 : politique de 5 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : BN254
+  n_feuilles                  : 5
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 1074
+  chiffre_abe_fichier_octets  : 1292
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 1352
+  enveloppe_ms_median         : 33.765
+  repetitions                 : 20
+  chiffrement_ms_median       : 33.549
+  chiffrement_ms_min          : 32.761
+  chiffrement_ms_max          : 34.473
+  debit_ops_par_s_median      : 29.807
+  memoire_max_Mo              : 32.610
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "BN254", "n_feuilles": 5, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 1074, "chiffre_abe_fichier_octets": 1292, "cek_enveloppee_octets": 60, "surcout_total_octets": 1352, "enveloppe_ms_median": 33.76461600009861, "repetitions": 20, "chiffrement_ms_median": 33.549362500252755, "chiffrement_ms_min": 32.76143099992623, "chiffrement_ms_max": 34.47344300002442, "debit_ops_par_s_median": 29.806825688341057, "memoire_max_Mo": 32.61}

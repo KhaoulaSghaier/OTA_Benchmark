@@ -1,0 +1,21 @@
+TCU — déchiffrement CP-ABE Waters11 (Waters 2011, LSSS) sur MNT224 : 30 feuilles, véhicule autorise
+  etape                       : tcu_cpabe_dechiffrement
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : MNT224
+  n_feuilles                  : 30
+  profil                      : autorise
+  attributs_vehicule          : 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+  politique                   : 1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20 and 21 and 22 and 23 and 24 and 25 and 26 and 27 and 28 and 29 and 30
+  chiffre_abe_fichier_octets  : 4621
+  cle_secrete_fichier_octets  : 1492
+  enveloppe_ms_median         : 84.158
+  cek_octets                  : 32
+  cek_sha256                  : 21b9905824d4a0ba1265c83e9b40351bf0eabe288916e39ebe7aaa433047abee
+  resultat                    : ACCEPTÉ : CEK retrouvée
+  repetitions                 : 20
+  dechiffrement_ms_median     : 84.243
+  dechiffrement_ms_min        : 83.545
+  dechiffrement_ms_max        : 87.282
+  debit_ops_par_s_median      : 11.870
+  memoire_max_Mo              : 32.660
+RESULTAT {"etape": "tcu_cpabe_dechiffrement", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "MNT224", "n_feuilles": 30, "profil": "autorise", "attributs_vehicule": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30", "politique": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20 and 21 and 22 and 23 and 24 and 25 and 26 and 27 and 28 and 29 and 30", "chiffre_abe_fichier_octets": 4621, "cle_secrete_fichier_octets": 1492, "enveloppe_ms_median": 84.15773649994662, "cek_octets": 32, "cek_sha256": "21b9905824d4a0ba1265c83e9b40351bf0eabe288916e39ebe7aaa433047abee", "resultat": "ACCEPTÉ : CEK retrouvée", "repetitions": 20, "dechiffrement_ms_median": 84.24344450008903, "dechiffrement_ms_min": 83.54519400018035, "dechiffrement_ms_max": 87.28151100012838, "debit_ops_par_s_median": 11.870359835523383, "memoire_max_Mo": 32.66}

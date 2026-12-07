@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007) sur SS512 : politique de 20 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)
+  courbe                      : SS512
+  n_feuilles                  : 20
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 2793
+  chiffre_abe_fichier_octets  : 3393
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 3453
+  enveloppe_ms_median         : 60.503
+  repetitions                 : 20
+  chiffrement_ms_median       : 60.567
+  chiffrement_ms_min          : 59.677
+  chiffrement_ms_max          : 63.205
+  debit_ops_par_s_median      : 16.511
+  memoire_max_Mo              : 37.980
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)", "courbe": "SS512", "n_feuilles": 20, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 2793, "chiffre_abe_fichier_octets": 3393, "cek_enveloppee_octets": 60, "surcout_total_octets": 3453, "enveloppe_ms_median": 60.502720499698626, "repetitions": 20, "chiffrement_ms_median": 60.56733400009762, "chiffrement_ms_min": 59.67692600006558, "chiffrement_ms_max": 63.20527000025322, "debit_ops_par_s_median": 16.5105500598456, "memoire_max_Mo": 37.98}

@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur SS512 : politique de 10 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : SS512
+  n_feuilles                  : 10
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 2273
+  chiffre_abe_fichier_octets  : 2658
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 2718
+  enveloppe_ms_median         : 227.772
+  repetitions                 : 20
+  chiffrement_ms_median       : 227.167
+  chiffrement_ms_min          : 225.730
+  chiffrement_ms_max          : 232.965
+  debit_ops_par_s_median      : 4.402
+  memoire_max_Mo              : 32.800
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "SS512", "n_feuilles": 10, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 2273, "chiffre_abe_fichier_octets": 2658, "cek_enveloppee_octets": 60, "surcout_total_octets": 2718, "enveloppe_ms_median": 227.7715454997633, "repetitions": 20, "chiffrement_ms_median": 227.16686850003498, "chiffrement_ms_min": 225.72999099975277, "chiffrement_ms_max": 232.96481299985317, "debit_ops_par_s_median": 4.402050380862851, "memoire_max_Mo": 32.8}

@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur MNT224 : 10 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : MNT224
+  n_attributs                 : 10
+  attributs                   : 1 2 3 4 5 6 7 8 9 10
+  cle_secrete_octets          : 1212
+  cle_secrete_fichier_octets  : 1582
+  repetitions                 : 20
+  keygen_ms_median            : 55.984
+  keygen_ms_min               : 55.329
+  keygen_ms_max               : 58.783
+  debit_ops_par_s_median      : 17.862
+  memoire_max_Mo              : 27.170
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "MNT224", "n_attributs": 10, "attributs": "1 2 3 4 5 6 7 8 9 10", "cle_secrete_octets": 1212, "cle_secrete_fichier_octets": 1582, "repetitions": 20, "keygen_ms_median": 55.984259500291955, "keygen_ms_min": 55.328794999695674, "keygen_ms_max": 58.78261599991674, "debit_ops_par_s_median": 17.862163560362625, "memoire_max_Mo": 27.17}

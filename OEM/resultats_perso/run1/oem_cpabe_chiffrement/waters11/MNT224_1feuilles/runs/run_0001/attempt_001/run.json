@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-28T13:09:14.938+00:00",
+  "end_utc": "2026-11-28T13:09:15.499+00:00",
+  "run_id": 1,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/CPABE/Waters11/chiffrement_cpabe.py",
+    "--courbe",
+    "MNT224",
+    "--feuilles",
+    "1",
+    "--repeter",
+    "20"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 0.5609568529998796,
+  "user_s": 0.498633,
+  "sys_s": 0.043879,
+  "samples_recorded": 6,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

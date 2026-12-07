@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007) sur SS512 : 5 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)
+  courbe                      : SS512
+  n_attributs                 : 5
+  attributs                   : 1 2 3 4 5
+  cle_secrete_octets          : 715
+  cle_secrete_fichier_octets  : 866
+  repetitions                 : 20
+  keygen_ms_median            : 18.824
+  keygen_ms_min               : 18.693
+  keygen_ms_max               : 19.069
+  debit_ops_par_s_median      : 53.124
+  memoire_max_Mo              : 27.140
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)", "courbe": "SS512", "n_attributs": 5, "attributs": "1 2 3 4 5", "cle_secrete_octets": 715, "cle_secrete_fichier_octets": 866, "repetitions": 20, "keygen_ms_median": 18.823992500074382, "keygen_ms_min": 18.693132999942463, "keygen_ms_max": 19.06894799958536, "debit_ops_par_s_median": 53.12369307393469, "memoire_max_Mo": 27.14}

@@ -1,0 +1,21 @@
+TCU — déchiffrement CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007) sur MNT224 : 1 feuilles, véhicule autorise
+  etape                       : tcu_cpabe_dechiffrement
+  algo                        : CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)
+  courbe                      : MNT224
+  n_feuilles                  : 1
+  profil                      : autorise
+  attributs_vehicule          : 1
+  politique                   : 1
+  chiffre_abe_fichier_octets  : 432
+  cle_secrete_fichier_octets  : 202
+  enveloppe_ms_median         : 9.259
+  cek_octets                  : 32
+  cek_sha256                  : ab289b40023d9b056364d3f2111e5d33816d8b3c45e14d2bb3a09c1f76503660
+  resultat                    : ACCEPTÉ : CEK retrouvée
+  repetitions                 : 20
+  dechiffrement_ms_median     : 9.260
+  dechiffrement_ms_min        : 9.155
+  dechiffrement_ms_max        : 10.911
+  debit_ops_par_s_median      : 107.991
+  memoire_max_Mo              : 32.210
+RESULTAT {"etape": "tcu_cpabe_dechiffrement", "algo": "CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)", "courbe": "MNT224", "n_feuilles": 1, "profil": "autorise", "attributs_vehicule": "1", "politique": "1", "chiffre_abe_fichier_octets": 432, "cle_secrete_fichier_octets": 202, "enveloppe_ms_median": 9.258626000246295, "cek_octets": 32, "cek_sha256": "ab289b40023d9b056364d3f2111e5d33816d8b3c45e14d2bb3a09c1f76503660", "resultat": "ACCEPTÉ : CEK retrouvée", "repetitions": 20, "dechiffrement_ms_median": 9.260012499453296, "dechiffrement_ms_min": 9.154573000159871, "dechiffrement_ms_max": 10.911240000496036, "debit_ops_par_s_median": 107.99121492104241, "memoire_max_Mo": 32.21}

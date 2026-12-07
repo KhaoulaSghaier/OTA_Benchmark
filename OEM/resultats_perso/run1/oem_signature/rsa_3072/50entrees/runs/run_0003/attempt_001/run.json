@@ -1,0 +1,23 @@
+{
+  "start_utc": "2026-11-28T13:44:10.119+00:00",
+  "end_utc": "2026-11-28T13:44:11.824+00:00",
+  "run_id": 3,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/Signature/Rsa3072/signature.py",
+    "--entrees",
+    "50",
+    "--repeter",
+    "1000"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 1.704896290999386,
+  "user_s": 1.686608,
+  "sys_s": 0.007993,
+  "samples_recorded": 17,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

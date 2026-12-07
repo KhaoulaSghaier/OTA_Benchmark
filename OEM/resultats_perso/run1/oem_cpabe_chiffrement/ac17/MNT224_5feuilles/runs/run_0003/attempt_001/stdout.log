@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur MNT224 : politique de 5 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : MNT224
+  n_feuilles                  : 5
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 858
+  chiffre_abe_fichier_octets  : 1076
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 1136
+  enveloppe_ms_median         : 28.680
+  repetitions                 : 20
+  chiffrement_ms_median       : 28.713
+  chiffrement_ms_min          : 28.034
+  chiffrement_ms_max          : 30.155
+  debit_ops_par_s_median      : 34.828
+  memoire_max_Mo              : 32.610
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "MNT224", "n_feuilles": 5, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 858, "chiffre_abe_fichier_octets": 1076, "cek_enveloppee_octets": 60, "surcout_total_octets": 1136, "enveloppe_ms_median": 28.67976749985246, "repetitions": 20, "chiffrement_ms_median": 28.712776000247686, "chiffrement_ms_min": 28.03405299982842, "chiffrement_ms_max": 30.154969999784953, "debit_ops_par_s_median": 34.82770178652784, "memoire_max_Mo": 32.61}

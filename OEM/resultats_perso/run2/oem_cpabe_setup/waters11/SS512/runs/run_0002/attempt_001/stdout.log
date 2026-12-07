@@ -1,0 +1,16 @@
+Autorité — Setup CP-ABE Waters11 (Waters 2011, LSSS) sur SS512
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : SS512
+  cle_publique_octets         : 2403
+  cle_publique_fichier_octets : 2663
+  cle_maitre_octets           : 65
+  cle_maitre_fichier_octets   : 85
+  univers_attributs           : 32
+  repetitions                 : 20
+  setup_ms_median             : 25.822
+  setup_ms_min                : 25.388
+  setup_ms_max                : 27.138
+  debit_ops_par_s_median      : 38.727
+  memoire_max_Mo              : 27.230
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "SS512", "cle_publique_octets": 2403, "cle_publique_fichier_octets": 2663, "cle_maitre_octets": 65, "cle_maitre_fichier_octets": 85, "univers_attributs": 32, "repetitions": 20, "setup_ms_median": 25.822022499596642, "setup_ms_min": 25.38825400006317, "setup_ms_max": 27.138378999552515, "debit_ops_par_s_median": 38.72663343917467, "memoire_max_Mo": 27.23}

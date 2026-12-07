@@ -1,0 +1,13 @@
+OEM — chiffrement ChaCha20-Poly1305 : paquet 1 MB, chunks 256 KB
+  etape                   : oem_chiffrement
+  algo                    : ChaCha20-Poly1305
+  paquet_MB               : 1
+  chunk_KB                : 256
+  n_chunks                : 4
+  repetitions             : 1
+  chiffrement_ms_median   : 1.507
+  debit_MBps              : 663.781
+  ecriture_ms             : 2.802
+  octets_chiffres         : 1048640
+  dossier                 : /home/walid/projet-s3/ota-bench/code/donnees/oem/chiffres/chacha20/1MB_256KB
+RESULTAT {"etape": "oem_chiffrement", "algo": "ChaCha20-Poly1305", "paquet_MB": 1, "chunk_KB": 256, "n_chunks": 4, "repetitions": 1, "chiffrement_ms_median": 1.5065220013639191, "debit_MBps": 663.78054823936, "ecriture_ms": 2.801611999529996, "octets_chiffres": 1048640, "dossier": "/home/walid/projet-s3/ota-bench/code/donnees/oem/chiffres/chacha20/1MB_256KB"}

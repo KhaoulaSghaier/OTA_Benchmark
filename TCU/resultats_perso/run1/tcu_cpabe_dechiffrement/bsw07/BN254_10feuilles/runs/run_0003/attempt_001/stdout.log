@@ -1,0 +1,21 @@
+TCU — déchiffrement CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007) sur BN254 : 10 feuilles, véhicule autorise
+  etape                       : tcu_cpabe_dechiffrement
+  algo                        : CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)
+  courbe                      : BN254
+  n_feuilles                  : 10
+  profil                      : autorise
+  attributs_vehicule          : 1 2 3 4 5 6 7 8 9 10
+  politique                   : 1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10
+  chiffre_abe_fichier_octets  : 1739
+  cle_secrete_fichier_octets  : 1281
+  enveloppe_ms_median         : 339.755
+  cek_octets                  : 32
+  cek_sha256                  : 3cc5211b10eaf5b00704258c812cfd704ada9f9419e71171b9d3e9ad73139901
+  resultat                    : ACCEPTÉ : CEK retrouvée
+  repetitions                 : 20
+  dechiffrement_ms_median     : 343.563
+  dechiffrement_ms_min        : 339.178
+  dechiffrement_ms_max        : 347.570
+  debit_ops_par_s_median      : 2.911
+  memoire_max_Mo              : 32.340
+RESULTAT {"etape": "tcu_cpabe_dechiffrement", "algo": "CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)", "courbe": "BN254", "n_feuilles": 10, "profil": "autorise", "attributs_vehicule": "1 2 3 4 5 6 7 8 9 10", "politique": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10", "chiffre_abe_fichier_octets": 1739, "cle_secrete_fichier_octets": 1281, "enveloppe_ms_median": 339.75525950006613, "cek_octets": 32, "cek_sha256": "3cc5211b10eaf5b00704258c812cfd704ada9f9419e71171b9d3e9ad73139901", "resultat": "ACCEPTÉ : CEK retrouvée", "repetitions": 20, "dechiffrement_ms_median": 343.5629409998455, "dechiffrement_ms_min": 339.1777679998995, "dechiffrement_ms_max": 347.56954699992093, "debit_ops_par_s_median": 2.910674815769637, "memoire_max_Mo": 32.34}

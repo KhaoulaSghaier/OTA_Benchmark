@@ -1,0 +1,15 @@
+Autorité — Setup CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur BN254
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : BN254
+  cle_publique_octets         : 963
+  cle_publique_fichier_octets : 1018
+  cle_maitre_octets           : 325
+  cle_maitre_fichier_octets   : 413
+  repetitions                 : 20
+  setup_ms_median             : 27.203
+  setup_ms_min                : 26.734
+  setup_ms_max                : 28.648
+  debit_ops_par_s_median      : 36.761
+  memoire_max_Mo              : 27.120
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "BN254", "cle_publique_octets": 963, "cle_publique_fichier_octets": 1018, "cle_maitre_octets": 325, "cle_maitre_fichier_octets": 413, "repetitions": 20, "setup_ms_median": 27.203031000226474, "setup_ms_min": 26.733901000625337, "setup_ms_max": 28.648356999838143, "debit_ops_par_s_median": 36.76060950677425, "memoire_max_Mo": 27.12}

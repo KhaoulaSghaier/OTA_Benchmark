@@ -1,0 +1,11 @@
+TCU — vérification Liste plate de hachages SHA-256 sur aes128 : paquet 16 MB, chunks 256 KB
+  etape                   : tcu_verification_digest
+  algo                    : Liste plate de hachages SHA-256
+  chiffrement             : aes128
+  paquet_MB               : 16
+  chunk_KB                : 256
+  n_chunks                : 64
+  repetitions             : 1
+  verification_ms_median  : 9.324
+  resultat                : ACCEPTÉ
+RESULTAT {"etape": "tcu_verification_digest", "algo": "Liste plate de hachages SHA-256", "chiffrement": "aes128", "paquet_MB": 16, "chunk_KB": 256, "n_chunks": 64, "repetitions": 1, "verification_ms_median": 9.32370300142793, "resultat": "ACCEPTÉ"}

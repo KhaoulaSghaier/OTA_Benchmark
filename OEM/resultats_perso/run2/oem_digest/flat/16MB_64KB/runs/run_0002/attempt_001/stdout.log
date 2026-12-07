@@ -1,0 +1,15 @@
+OEM — Liste plate de hachages SHA-256 sur aes128 : paquet 16 MB, chunks 64 KB
+  etape                   : oem_digest
+  algo                    : Liste plate de hachages SHA-256
+  chiffrement             : aes128
+  paquet_MB               : 16
+  chunk_KB                : 64
+  n_chunks                : 256
+  repetitions             : 1
+  construction_ms_median  : 9.567
+  debit_MBps              : 1672.437
+  racine_octets           : 32
+  preuves_octets          : 8192
+  preuves_pct_paquet      : 0.049
+  dossier                 : /home/walid/projet-s3/ota-bench/code/donnees/oem/digest/flat/aes128/16MB_64KB
+RESULTAT {"etape": "oem_digest", "algo": "Liste plate de hachages SHA-256", "chiffrement": "aes128", "paquet_MB": 16, "chunk_KB": 64, "n_chunks": 256, "repetitions": 1, "construction_ms_median": 9.566876000462798, "debit_MBps": 1672.4372720233855, "racine_octets": 32, "preuves_octets": 8192, "preuves_pct_paquet": 0.048828125, "dossier": "/home/walid/projet-s3/ota-bench/code/donnees/oem/digest/flat/aes128/16MB_64KB"}

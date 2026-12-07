@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE Waters11 (Waters 2011, LSSS) sur SS512 : 1 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : SS512
+  n_attributs                 : 1
+  attributs                   : 1
+  cle_secrete_octets          : 195
+  cle_secrete_fichier_octets  : 255
+  repetitions                 : 20
+  keygen_ms_median            : 2.089
+  keygen_ms_min               : 2.046
+  keygen_ms_max               : 2.171
+  debit_ops_par_s_median      : 478.681
+  memoire_max_Mo              : 27.120
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "SS512", "n_attributs": 1, "attributs": "1", "cle_secrete_octets": 195, "cle_secrete_fichier_octets": 255, "repetitions": 20, "keygen_ms_median": 2.0890734999738925, "keygen_ms_min": 2.046298000095703, "keygen_ms_max": 2.1711650001634553, "debit_ops_par_s_median": 478.6810995460414, "memoire_max_Mo": 27.12}

@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-28T13:39:18.886+00:00",
+  "end_utc": "2026-11-28T13:39:19.292+00:00",
+  "run_id": 2,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/Chiffrement/Chacha20Poly1305/chiffrement.py",
+    "--paquet",
+    "16",
+    "--chunk",
+    "4",
+    "--repeter",
+    "1"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 0.40537674200004403,
+  "user_s": 0.156322,
+  "sys_s": 0.212438,
+  "samples_recorded": 4,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

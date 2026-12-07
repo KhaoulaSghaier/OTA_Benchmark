@@ -1,0 +1,15 @@
+Autorité — Setup CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007) sur SS512
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)
+  courbe                      : SS512
+  cle_publique_octets         : 388
+  cle_publique_fichier_octets : 452
+  cle_maitre_octets           : 85
+  cle_maitre_fichier_octets   : 118
+  repetitions                 : 20
+  setup_ms_median             : 3.909
+  setup_ms_min                : 3.828
+  setup_ms_max                : 4.033
+  debit_ops_par_s_median      : 255.797
+  memoire_max_Mo              : 27.280
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)", "courbe": "SS512", "cle_publique_octets": 388, "cle_publique_fichier_octets": 452, "cle_maitre_octets": 85, "cle_maitre_fichier_octets": 118, "repetitions": 20, "setup_ms_median": 3.909356499889327, "setup_ms_min": 3.827570999874297, "setup_ms_max": 4.032910999740125, "debit_ops_par_s_median": 255.79657420046235, "memoire_max_Mo": 27.28}

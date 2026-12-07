@@ -1,0 +1,15 @@
+Autorité — Setup CP-ABE FABEO (Riepel-Wee 2022) sur MNT224
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : MNT224
+  cle_publique_octets         : 282
+  cle_publique_fichier_octets : 328
+  cle_maitre_octets           : 28
+  cle_maitre_fichier_octets   : 45
+  repetitions                 : 20
+  setup_ms_median             : 7.211
+  setup_ms_min                : 7.023
+  setup_ms_max                : 7.506
+  debit_ops_par_s_median      : 138.674
+  memoire_max_Mo              : 27.120
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "MNT224", "cle_publique_octets": 282, "cle_publique_fichier_octets": 328, "cle_maitre_octets": 28, "cle_maitre_fichier_octets": 45, "repetitions": 20, "setup_ms_median": 7.211154999822611, "setup_ms_min": 7.023070999821357, "setup_ms_max": 7.506271000238485, "debit_ops_par_s_median": 138.6740404310543, "memoire_max_Mo": 27.12}

@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE FABEO (Riepel-Wee 2022) sur MNT224 : politique de 5 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : MNT224
+  n_feuilles                  : 5
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 483
+  chiffre_abe_fichier_octets  : 632
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 692
+  enveloppe_ms_median         : 13.956
+  repetitions                 : 20
+  chiffrement_ms_median       : 13.941
+  chiffrement_ms_min          : 13.640
+  chiffrement_ms_max          : 15.199
+  debit_ops_par_s_median      : 71.729
+  memoire_max_Mo              : 32.400
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "MNT224", "n_feuilles": 5, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 483, "chiffre_abe_fichier_octets": 632, "cek_enveloppee_octets": 60, "surcout_total_octets": 692, "enveloppe_ms_median": 13.956235500245384, "repetitions": 20, "chiffrement_ms_median": 13.941297499968641, "chiffrement_ms_min": 13.639544000398018, "chiffrement_ms_max": 15.199427999505133, "debit_ops_par_s_median": 71.72933509253707, "memoire_max_Mo": 32.4}

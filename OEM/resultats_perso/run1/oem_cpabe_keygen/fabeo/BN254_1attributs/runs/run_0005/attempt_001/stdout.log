@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE FABEO (Riepel-Wee 2022) sur BN254 : 1 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : BN254
+  n_attributs                 : 1
+  attributs                   : 1
+  cle_secrete_octets          : 131
+  cle_secrete_fichier_octets  : 197
+  repetitions                 : 20
+  keygen_ms_median            : 2.734
+  keygen_ms_min               : 2.635
+  keygen_ms_max               : 2.830
+  debit_ops_par_s_median      : 365.793
+  memoire_max_Mo              : 27.120
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "BN254", "n_attributs": 1, "attributs": "1", "cle_secrete_octets": 131, "cle_secrete_fichier_octets": 197, "repetitions": 20, "keygen_ms_median": 2.7337839999290736, "keygen_ms_min": 2.6347660000283213, "keygen_ms_max": 2.830328000072768, "debit_ops_par_s_median": 365.7933472527253, "memoire_max_Mo": 27.12}

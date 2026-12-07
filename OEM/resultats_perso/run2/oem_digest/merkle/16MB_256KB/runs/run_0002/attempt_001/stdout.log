@@ -1,0 +1,15 @@
+OEM — Merkle tree SHA-256 sur aes128 : paquet 16 MB, chunks 256 KB
+  etape                   : oem_digest
+  algo                    : Merkle tree SHA-256
+  chiffrement             : aes128
+  paquet_MB               : 16
+  chunk_KB                : 256
+  n_chunks                : 64
+  repetitions             : 1
+  construction_ms_median  : 9.413
+  debit_MBps              : 1699.742
+  racine_octets           : 32
+  preuves_octets          : 12288
+  preuves_pct_paquet      : 0.073
+  dossier                 : /home/walid/projet-s3/ota-bench/code/donnees/oem/digest/merkle/aes128/16MB_256KB
+RESULTAT {"etape": "oem_digest", "algo": "Merkle tree SHA-256", "chiffrement": "aes128", "paquet_MB": 16, "chunk_KB": 256, "n_chunks": 64, "repetitions": 1, "construction_ms_median": 9.413194000444491, "debit_MBps": 1699.7418728695573, "racine_octets": 32, "preuves_octets": 12288, "preuves_pct_paquet": 0.0732421875, "dossier": "/home/walid/projet-s3/ota-bench/code/donnees/oem/digest/merkle/aes128/16MB_256KB"}

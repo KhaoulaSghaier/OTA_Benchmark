@@ -1,0 +1,11 @@
+TCU — vérification Chaîne de hachage SHA-256 sur aes128 : paquet 64 MB, chunks 4 KB
+  etape                   : tcu_verification_digest
+  algo                    : Chaîne de hachage SHA-256
+  chiffrement             : aes128
+  paquet_MB               : 64
+  chunk_KB                : 4
+  n_chunks                : 16384
+  repetitions             : 1
+  verification_ms_median  : 50.047
+  resultat                : ACCEPTÉ
+RESULTAT {"etape": "tcu_verification_digest", "algo": "Chaîne de hachage SHA-256", "chiffrement": "aes128", "paquet_MB": 64, "chunk_KB": 4, "n_chunks": 16384, "repetitions": 1, "verification_ms_median": 50.04731400003948, "resultat": "ACCEPTÉ"}

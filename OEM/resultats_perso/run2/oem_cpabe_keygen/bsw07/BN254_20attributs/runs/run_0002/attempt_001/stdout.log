@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007) sur BN254 : 20 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)
+  courbe                      : BN254
+  n_attributs                 : 20
+  attributs                   : 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+  cle_secrete_octets          : 1993
+  cle_secrete_fichier_octets  : 2511
+  repetitions                 : 20
+  keygen_ms_median            : 33.766
+  keygen_ms_min               : 33.198
+  keygen_ms_max               : 34.477
+  debit_ops_par_s_median      : 29.616
+  memoire_max_Mo              : 27.250
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)", "courbe": "BN254", "n_attributs": 20, "attributs": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20", "cle_secrete_octets": 1993, "cle_secrete_fichier_octets": 2511, "repetitions": 20, "keygen_ms_median": 33.766019999802666, "keygen_ms_min": 33.19762899991474, "keygen_ms_max": 34.47716200025752, "debit_ops_par_s_median": 29.615572104910328, "memoire_max_Mo": 27.25}

@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE FABEO (Riepel-Wee 2022) sur SS512 : politique de 20 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : SS512
+  n_feuilles                  : 20
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 1558
+  chiffre_abe_fichier_octets  : 1999
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 2059
+  enveloppe_ms_median         : 62.047
+  repetitions                 : 20
+  chiffrement_ms_median       : 62.221
+  chiffrement_ms_min          : 61.582
+  chiffrement_ms_max          : 66.670
+  debit_ops_par_s_median      : 16.072
+  memoire_max_Mo              : 37.670
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "SS512", "n_feuilles": 20, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 1558, "chiffre_abe_fichier_octets": 1999, "cek_enveloppee_octets": 60, "surcout_total_octets": 2059, "enveloppe_ms_median": 62.04716000047483, "repetitions": 20, "chiffrement_ms_median": 62.22140499994566, "chiffrement_ms_min": 61.58222600060981, "chiffrement_ms_max": 66.67001300047559, "debit_ops_par_s_median": 16.071639655209864, "memoire_max_Mo": 37.67}

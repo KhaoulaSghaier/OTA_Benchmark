@@ -1,0 +1,16 @@
+Autorité — Setup CP-ABE Waters11 (Waters 2011, LSSS) sur BN254
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : BN254
+  cle_publique_octets         : 1571
+  cle_publique_fichier_octets : 1831
+  cle_maitre_octets           : 33
+  cle_maitre_fichier_octets   : 53
+  univers_attributs           : 32
+  repetitions                 : 20
+  setup_ms_median             : 36.448
+  setup_ms_min                : 36.108
+  setup_ms_max                : 37.491
+  debit_ops_par_s_median      : 27.436
+  memoire_max_Mo              : 27.280
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "BN254", "cle_publique_octets": 1571, "cle_publique_fichier_octets": 1831, "cle_maitre_octets": 33, "cle_maitre_fichier_octets": 53, "univers_attributs": 32, "repetitions": 20, "setup_ms_median": 36.448041000312514, "setup_ms_min": 36.10805900007108, "setup_ms_max": 37.4906959996224, "debit_ops_par_s_median": 27.43631681031707, "memoire_max_Mo": 27.28}

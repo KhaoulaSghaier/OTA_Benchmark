@@ -1,0 +1,27 @@
+{
+  "start_utc": "2026-11-28T14:47:20.337+00:00",
+  "end_utc": "2026-11-28T14:47:20.445+00:00",
+  "run_id": 5,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/TCU/Verification_hash/MerkleTree/verification_merkle.py",
+    "--chiffrement",
+    "aes128",
+    "--paquet",
+    "1",
+    "--chunk",
+    "64",
+    "--repeter",
+    "1"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 0.1076823429993965,
+  "user_s": 0.039552,
+  "sys_s": 0.011864999999999999,
+  "samples_recorded": 1,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

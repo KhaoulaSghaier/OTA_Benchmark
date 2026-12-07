@@ -1,0 +1,14 @@
+TCU — déchiffrement AES-256-GCM : paquet 16 MB, chunks 16 KB
+  etape                   : tcu_dechiffrement
+  algo                    : AES-256-GCM
+  paquet_MB               : 16
+  chunk_KB                : 16
+  n_chunks                : 1024
+  repetitions             : 1
+  dechiffrement_ms_median : 37.261
+  debit_MBps              : 429.403
+  ecriture_ms             : 6.621
+  identique_au_firmware   : True
+  resultat                : ACCEPTÉ
+  fichier                 : /home/walid/projet-s3/ota-bench/code/donnees/tcu/firmware/aes256/16MB_16KB.bin
+RESULTAT {"etape": "tcu_dechiffrement", "algo": "AES-256-GCM", "paquet_MB": 16, "chunk_KB": 16, "n_chunks": 1024, "repetitions": 1, "dechiffrement_ms_median": 37.26101699976425, "debit_MBps": 429.40320174570735, "ecriture_ms": 6.620697999096592, "identique_au_firmware": true, "resultat": "ACCEPTÉ", "fichier": "/home/walid/projet-s3/ota-bench/code/donnees/tcu/firmware/aes256/16MB_16KB.bin"}

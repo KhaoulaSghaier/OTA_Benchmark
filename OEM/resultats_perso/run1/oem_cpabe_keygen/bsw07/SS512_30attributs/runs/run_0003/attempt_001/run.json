@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-28T13:02:54.280+00:00",
+  "end_utc": "2026-11-28T13:02:56.241+00:00",
+  "run_id": 3,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/CPABE/Bsw07/generation_cle.py",
+    "--courbe",
+    "SS512",
+    "--attributs",
+    "30",
+    "--repeter",
+    "20"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 1.9607087980002689,
+  "user_s": 1.926619,
+  "sys_s": 0.015988,
+  "samples_recorded": 20,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

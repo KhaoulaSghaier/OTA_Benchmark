@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE Waters11 (Waters 2011, LSSS) sur BN254 : 10 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : BN254
+  n_attributs                 : 10
+  attributs                   : 1 2 3 4 5 6 7 8 9 10
+  cle_secrete_octets          : 428
+  cle_secrete_fichier_octets  : 616
+  repetitions                 : 20
+  keygen_ms_median            : 6.981
+  keygen_ms_min               : 6.845
+  keygen_ms_max               : 7.844
+  debit_ops_par_s_median      : 143.241
+  memoire_max_Mo              : 27.110
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "BN254", "n_attributs": 10, "attributs": "1 2 3 4 5 6 7 8 9 10", "cle_secrete_octets": 428, "cle_secrete_fichier_octets": 616, "repetitions": 20, "keygen_ms_median": 6.981243500376877, "keygen_ms_min": 6.845456000519334, "keygen_ms_max": 7.844212000236439, "debit_ops_par_s_median": 143.24095699369545, "memoire_max_Mo": 27.11}

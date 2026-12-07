@@ -1,0 +1,21 @@
+TCU — déchiffrement CP-ABE FABEO (Riepel-Wee 2022) sur MNT224 : 30 feuilles, véhicule autorise
+  etape                       : tcu_cpabe_dechiffrement
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : MNT224
+  n_feuilles                  : 30
+  profil                      : autorise
+  attributs_vehicule          : 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+  politique                   : 1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20 and 21 and 22 and 23 and 24 and 25 and 26 and 27 and 28 and 29 and 30
+  chiffre_abe_fichier_octets  : 1849
+  cle_secrete_fichier_octets  : 1498
+  enveloppe_ms_median         : 8.183
+  cek_octets                  : 32
+  cek_sha256                  : 0f3c21c494dba5cefe0d0f7db27560287b7f426b6ef7d783cfa050b7b4283328
+  resultat                    : ACCEPTÉ : CEK retrouvée
+  repetitions                 : 20
+  dechiffrement_ms_median     : 8.156
+  dechiffrement_ms_min        : 7.965
+  dechiffrement_ms_max        : 9.131
+  debit_ops_par_s_median      : 122.612
+  memoire_max_Mo              : 32.570
+RESULTAT {"etape": "tcu_cpabe_dechiffrement", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "MNT224", "n_feuilles": 30, "profil": "autorise", "attributs_vehicule": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30", "politique": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20 and 21 and 22 and 23 and 24 and 25 and 26 and 27 and 28 and 29 and 30", "chiffre_abe_fichier_octets": 1849, "cle_secrete_fichier_octets": 1498, "enveloppe_ms_median": 8.182571499901314, "cek_octets": 32, "cek_sha256": "0f3c21c494dba5cefe0d0f7db27560287b7f426b6ef7d783cfa050b7b4283328", "resultat": "ACCEPTÉ : CEK retrouvée", "repetitions": 20, "dechiffrement_ms_median": 8.155804500120212, "dechiffrement_ms_min": 7.964871999774914, "dechiffrement_ms_max": 9.130606000326225, "debit_ops_par_s_median": 122.61206113820661, "memoire_max_Mo": 32.57}

@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE Waters11 (Waters 2011, LSSS) sur BN254 : politique de 5 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : BN254
+  n_feuilles                  : 5
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 939
+  chiffre_abe_fichier_octets  : 1124
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 1184
+  enveloppe_ms_median         : 20.440
+  repetitions                 : 20
+  chiffrement_ms_median       : 20.159
+  chiffrement_ms_min          : 19.762
+  chiffrement_ms_max          : 21.413
+  debit_ops_par_s_median      : 49.606
+  memoire_max_Mo              : 32.630
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "BN254", "n_feuilles": 5, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 939, "chiffre_abe_fichier_octets": 1124, "cek_enveloppee_octets": 60, "surcout_total_octets": 1184, "enveloppe_ms_median": 20.4404579999391, "repetitions": 20, "chiffrement_ms_median": 20.15897349997431, "chiffrement_ms_min": 19.761805000143795, "chiffrement_ms_max": 21.4126099999703, "debit_ops_par_s_median": 49.605700409362335, "memoire_max_Mo": 32.63}

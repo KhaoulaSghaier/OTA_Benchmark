@@ -1,0 +1,13 @@
+OEM — chiffrement AES-256-GCM : paquet 1 MB, chunks 256 KB
+  etape                   : oem_chiffrement
+  algo                    : AES-256-GCM
+  paquet_MB               : 1
+  chunk_KB                : 256
+  n_chunks                : 4
+  repetitions             : 1
+  chiffrement_ms_median   : 0.819
+  debit_MBps              : 1220.739
+  ecriture_ms             : 2.329
+  octets_chiffres         : 1048640
+  dossier                 : /home/walid/projet-s3/ota-bench/code/donnees/oem/chiffres/aes256/1MB_256KB
+RESULTAT {"etape": "oem_chiffrement", "algo": "AES-256-GCM", "paquet_MB": 1, "chunk_KB": 256, "n_chunks": 4, "repetitions": 1, "chiffrement_ms_median": 0.8191759998226189, "debit_MBps": 1220.7388890989678, "ecriture_ms": 2.3287250005523674, "octets_chiffres": 1048640, "dossier": "/home/walid/projet-s3/ota-bench/code/donnees/oem/chiffres/aes256/1MB_256KB"}

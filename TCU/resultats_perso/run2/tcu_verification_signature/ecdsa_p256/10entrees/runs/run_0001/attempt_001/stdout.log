@@ -1,0 +1,10 @@
+TCU — vérification ECDSA P-256 : manifeste de 10 entrées
+  etape                   : tcu_verification_signature
+  algo                    : ECDSA P-256 (SHA-256)
+  n_entrees               : 10
+  repetitions             : 1000
+  verification_us_median  : 65.434
+  manifeste_octets        : 1936
+  signature_octets        : 71
+  resultat                : ACCEPTÉ
+RESULTAT {"etape": "tcu_verification_signature", "algo": "ECDSA P-256 (SHA-256)", "n_entrees": 10, "repetitions": 1000, "verification_us_median": 65.43400013470091, "manifeste_octets": 1936, "signature_octets": 71, "resultat": "ACCEPTÉ"}

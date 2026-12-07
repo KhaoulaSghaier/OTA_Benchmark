@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-28T13:11:23.210+00:00",
+  "end_utc": "2026-11-28T13:11:27.016+00:00",
+  "run_id": 1,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/TCU/CPABE/Waters11/dechiffrement_cpabe.py",
+    "--courbe",
+    "MNT224",
+    "--feuilles",
+    "30",
+    "--repeter",
+    "20"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 3.8057810860000245,
+  "user_s": 3.761419,
+  "sys_s": 0.004001,
+  "samples_recorded": 38,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

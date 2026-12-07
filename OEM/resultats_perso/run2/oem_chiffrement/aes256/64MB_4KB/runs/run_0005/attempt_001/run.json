@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-28T14:44:56.047+00:00",
+  "end_utc": "2026-11-28T14:44:57.509+00:00",
+  "run_id": 5,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/Chiffrement/Aes256/chiffrement.py",
+    "--paquet",
+    "64",
+    "--chunk",
+    "4",
+    "--repeter",
+    "1"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 1.461518898999202,
+  "user_s": 0.46742799999999995,
+  "sys_s": 0.9748089999999999,
+  "samples_recorded": 15,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

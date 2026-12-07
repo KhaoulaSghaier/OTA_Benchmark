@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE Waters11 (Waters 2011, LSSS) sur SS512 : politique de 1 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : SS512
+  n_feuilles                  : 1
+  porte                       : and
+  politique                   : 1
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 323
+  chiffre_abe_fichier_octets  : 396
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 456
+  enveloppe_ms_median         : 3.626
+  repetitions                 : 20
+  chiffrement_ms_median       : 3.672
+  chiffrement_ms_min          : 3.580
+  chiffrement_ms_max          : 4.521
+  debit_ops_par_s_median      : 272.301
+  memoire_max_Mo              : 32.370
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "SS512", "n_feuilles": 1, "porte": "and", "politique": "1", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 323, "chiffre_abe_fichier_octets": 396, "cek_enveloppee_octets": 60, "surcout_total_octets": 456, "enveloppe_ms_median": 3.626394500315655, "repetitions": 20, "chiffrement_ms_median": 3.6724125002365327, "chiffrement_ms_min": 3.5799910001514945, "chiffrement_ms_max": 4.521249000390526, "debit_ops_par_s_median": 272.3005653465105, "memoire_max_Mo": 32.37}

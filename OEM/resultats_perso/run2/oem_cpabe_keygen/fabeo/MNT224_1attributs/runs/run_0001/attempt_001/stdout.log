@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE FABEO (Riepel-Wee 2022) sur MNT224 : 1 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : MNT224
+  n_attributs                 : 1
+  attributs                   : 1
+  cle_secrete_octets          : 143
+  cle_secrete_fichier_octets  : 209
+  repetitions                 : 20
+  keygen_ms_median            : 5.620
+  keygen_ms_min               : 5.479
+  keygen_ms_max               : 5.722
+  debit_ops_par_s_median      : 177.947
+  memoire_max_Mo              : 27.350
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "MNT224", "n_attributs": 1, "attributs": "1", "cle_secrete_octets": 143, "cle_secrete_fichier_octets": 209, "repetitions": 20, "keygen_ms_median": 5.619665999802237, "keygen_ms_min": 5.478639000102703, "keygen_ms_max": 5.722412000068289, "debit_ops_par_s_median": 177.94651853601107, "memoire_max_Mo": 27.35}

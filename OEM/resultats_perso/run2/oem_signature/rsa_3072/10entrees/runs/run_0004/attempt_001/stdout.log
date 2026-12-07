@@ -1,0 +1,12 @@
+OEM — signature RSA-3072 : manifeste de 10 entrées
+  etape                   : oem_signature
+  algo                    : RSA-3072 PSS (SHA-256)
+  n_entrees               : 10
+  version                 : 1
+  repetitions             : 1000
+  signature_us_median     : 1512.249
+  manifeste_octets        : 1936
+  signature_octets        : 384
+  cle_publique_octets     : {'der': 422, 'pkcs1': 398, 'pem': 625}
+  dossier                 : /home/walid/projet-s3/ota-bench/code/donnees/oem/manifestes/rsa_3072/10entrees
+RESULTAT {"etape": "oem_signature", "algo": "RSA-3072 PSS (SHA-256)", "n_entrees": 10, "version": 1, "repetitions": 1000, "signature_us_median": 1512.2485001484165, "manifeste_octets": 1936, "signature_octets": 384, "cle_publique_octets": {"der": 422, "pkcs1": 398, "pem": 625}, "dossier": "/home/walid/projet-s3/ota-bench/code/donnees/oem/manifestes/rsa_3072/10entrees"}

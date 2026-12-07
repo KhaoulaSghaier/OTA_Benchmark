@@ -1,0 +1,23 @@
+{
+  "start_utc": "2026-11-28T13:43:45.137+00:00",
+  "end_utc": "2026-11-28T13:43:45.299+00:00",
+  "run_id": 2,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/Signature/Ed25519/signature.py",
+    "--entrees",
+    "50",
+    "--repeter",
+    "1000"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 0.1612789310001972,
+  "user_s": 0.101306,
+  "sys_s": 0.012156,
+  "samples_recorded": 2,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

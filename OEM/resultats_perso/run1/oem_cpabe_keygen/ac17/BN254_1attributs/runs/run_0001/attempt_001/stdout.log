@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur BN254 : 1 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : BN254
+  n_attributs                 : 1
+  attributs                   : 1
+  cle_secrete_octets          : 393
+  cle_secrete_fichier_octets  : 500
+  repetitions                 : 20
+  keygen_ms_median            : 13.437
+  keygen_ms_min               : 13.122
+  keygen_ms_max               : 13.907
+  debit_ops_par_s_median      : 74.422
+  memoire_max_Mo              : 27.150
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "BN254", "n_attributs": 1, "attributs": "1", "cle_secrete_octets": 393, "cle_secrete_fichier_octets": 500, "repetitions": 20, "keygen_ms_median": 13.436847000093621, "keygen_ms_min": 13.121536999733507, "keygen_ms_max": 13.906537999901047, "debit_ops_par_s_median": 74.42222122444592, "memoire_max_Mo": 27.15}

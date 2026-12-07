@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007) sur MNT224 : 5 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)
+  courbe                      : MNT224
+  n_attributs                 : 5
+  attributs                   : 1 2 3 4 5
+  cle_secrete_octets          : 599
+  cle_secrete_fichier_octets  : 750
+  repetitions                 : 20
+  keygen_ms_median            : 20.347
+  keygen_ms_min               : 20.079
+  keygen_ms_max               : 21.141
+  debit_ops_par_s_median      : 49.148
+  memoire_max_Mo              : 27.120
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)", "courbe": "MNT224", "n_attributs": 5, "attributs": "1 2 3 4 5", "cle_secrete_octets": 599, "cle_secrete_fichier_octets": 750, "repetitions": 20, "keygen_ms_median": 20.346606999964933, "keygen_ms_min": 20.07938800034026, "keygen_ms_max": 21.141035999789892, "debit_ops_par_s_median": 49.14824373428569, "memoire_max_Mo": 27.12}

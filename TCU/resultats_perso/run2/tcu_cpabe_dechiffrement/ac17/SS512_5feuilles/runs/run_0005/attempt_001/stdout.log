@@ -1,0 +1,21 @@
+TCU — déchiffrement CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur SS512 : 5 feuilles, véhicule autorise
+  etape                       : tcu_cpabe_dechiffrement
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : SS512
+  n_feuilles                  : 5
+  profil                      : autorise
+  attributs_vehicule          : 1 2 3 4 5
+  politique                   : 1 and 2 and 3 and 4 and 5
+  chiffre_abe_fichier_octets  : 1516
+  cle_secrete_fichier_octets  : 1588
+  enveloppe_ms_median         : 3.571
+  cek_octets                  : 32
+  cek_sha256                  : ce0bb17a2ff57fe911211e7c11f6e8073054bd41d00fbac314fdb384dad7afcb
+  resultat                    : ACCEPTÉ : CEK retrouvée
+  repetitions                 : 20
+  dechiffrement_ms_median     : 3.527
+  dechiffrement_ms_min        : 3.422
+  dechiffrement_ms_max        : 4.171
+  debit_ops_par_s_median      : 283.538
+  memoire_max_Mo              : 32.200
+RESULTAT {"etape": "tcu_cpabe_dechiffrement", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "SS512", "n_feuilles": 5, "profil": "autorise", "attributs_vehicule": "1 2 3 4 5", "politique": "1 and 2 and 3 and 4 and 5", "chiffre_abe_fichier_octets": 1516, "cle_secrete_fichier_octets": 1588, "enveloppe_ms_median": 3.5706529997696634, "cek_octets": 32, "cek_sha256": "ce0bb17a2ff57fe911211e7c11f6e8073054bd41d00fbac314fdb384dad7afcb", "resultat": "ACCEPTÉ : CEK retrouvée", "repetitions": 20, "dechiffrement_ms_median": 3.5268644996904186, "dechiffrement_ms_min": 3.421785999307758, "dechiffrement_ms_max": 4.170889000306488, "debit_ops_par_s_median": 283.5379697994573, "memoire_max_Mo": 32.2}

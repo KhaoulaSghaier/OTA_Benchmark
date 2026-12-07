@@ -1,0 +1,21 @@
+TCU — déchiffrement CP-ABE FABEO (Riepel-Wee 2022) sur SS512 : 20 feuilles, véhicule autorise
+  etape                       : tcu_cpabe_dechiffrement
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : SS512
+  n_feuilles                  : 20
+  profil                      : autorise
+  attributs_vehicule          : 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+  politique                   : 1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20
+  chiffre_abe_fichier_octets  : 1999
+  cle_secrete_fichier_octets  : 1784
+  enveloppe_ms_median         : 2.081
+  cek_octets                  : 32
+  cek_sha256                  : ef11f379df13d16d0d16efcf24b4488335151d48b3aafde74753a435cfaedcf9
+  resultat                    : ACCEPTÉ : CEK retrouvée
+  repetitions                 : 20
+  dechiffrement_ms_median     : 2.065
+  dechiffrement_ms_min        : 2.004
+  dechiffrement_ms_max        : 2.763
+  debit_ops_par_s_median      : 484.180
+  memoire_max_Mo              : 32.390
+RESULTAT {"etape": "tcu_cpabe_dechiffrement", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "SS512", "n_feuilles": 20, "profil": "autorise", "attributs_vehicule": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20", "politique": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20", "chiffre_abe_fichier_octets": 1999, "cle_secrete_fichier_octets": 1784, "enveloppe_ms_median": 2.0808184995075862, "cek_octets": 32, "cek_sha256": "ef11f379df13d16d0d16efcf24b4488335151d48b3aafde74753a435cfaedcf9", "resultat": "ACCEPTÉ : CEK retrouvée", "repetitions": 20, "dechiffrement_ms_median": 2.065348999622074, "dechiffrement_ms_min": 2.0043380000061006, "dechiffrement_ms_max": 2.762669000730966, "debit_ops_par_s_median": 484.1796714177526, "memoire_max_Mo": 32.39}

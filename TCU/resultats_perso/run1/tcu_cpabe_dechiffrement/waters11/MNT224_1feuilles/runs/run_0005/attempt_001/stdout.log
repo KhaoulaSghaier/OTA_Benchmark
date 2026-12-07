@@ -1,0 +1,21 @@
+TCU — déchiffrement CP-ABE Waters11 (Waters 2011, LSSS) sur MNT224 : 1 feuilles, véhicule autorise
+  etape                       : tcu_cpabe_dechiffrement
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : MNT224
+  n_feuilles                  : 1
+  profil                      : autorise
+  attributs_vehicule          : 1
+  politique                   : 1
+  chiffre_abe_fichier_octets  : 440
+  cle_secrete_fichier_octets  : 203
+  enveloppe_ms_median         : 8.939
+  cek_octets                  : 32
+  cek_sha256                  : f60e0d34def94ebbeb078a9135df160fe699ae1e1b8c1d4ec20cbd73548abcb5
+  resultat                    : ACCEPTÉ : CEK retrouvée
+  repetitions                 : 20
+  dechiffrement_ms_median     : 9.037
+  dechiffrement_ms_min        : 8.837
+  dechiffrement_ms_max        : 9.831
+  debit_ops_par_s_median      : 110.658
+  memoire_max_Mo              : 32.190
+RESULTAT {"etape": "tcu_cpabe_dechiffrement", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "MNT224", "n_feuilles": 1, "profil": "autorise", "attributs_vehicule": "1", "politique": "1", "chiffre_abe_fichier_octets": 440, "cle_secrete_fichier_octets": 203, "enveloppe_ms_median": 8.93854150012885, "cek_octets": 32, "cek_sha256": "f60e0d34def94ebbeb078a9135df160fe699ae1e1b8c1d4ec20cbd73548abcb5", "resultat": "ACCEPTÉ : CEK retrouvée", "repetitions": 20, "dechiffrement_ms_median": 9.036862999892037, "dechiffrement_ms_min": 8.836639000037394, "dechiffrement_ms_max": 9.831458999997267, "debit_ops_par_s_median": 110.65786877724571, "memoire_max_Mo": 32.19}

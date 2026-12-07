@@ -1,0 +1,15 @@
+Autorité — KeyGen CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur SS512 : 20 attributs
+  etape                       : oem_cpabe_keygen
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : SS512
+  n_attributs                 : 20
+  attributs                   : 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+  cle_secrete_octets          : 4290
+  cle_secrete_fichier_octets  : 4970
+  repetitions                 : 20
+  keygen_ms_median            : 323.148
+  keygen_ms_min               : 320.973
+  keygen_ms_max               : 326.800
+  debit_ops_par_s_median      : 3.095
+  memoire_max_Mo              : 27.090
+RESULTAT {"etape": "oem_cpabe_keygen", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "SS512", "n_attributs": 20, "attributs": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20", "cle_secrete_octets": 4290, "cle_secrete_fichier_octets": 4970, "repetitions": 20, "keygen_ms_median": 323.14758950019495, "keygen_ms_min": 320.97345000011046, "keygen_ms_max": 326.8003480002335, "debit_ops_par_s_median": 3.0945612237017683, "memoire_max_Mo": 27.09}

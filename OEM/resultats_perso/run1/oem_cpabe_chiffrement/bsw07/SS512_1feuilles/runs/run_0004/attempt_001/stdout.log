@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007) sur SS512 : politique de 1 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)
+  courbe                      : SS512
+  n_feuilles                  : 1
+  porte                       : and
+  politique                   : 1
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 323
+  chiffre_abe_fichier_octets  : 388
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 448
+  enveloppe_ms_median         : 4.441
+  repetitions                 : 20
+  chiffrement_ms_median       : 4.548
+  chiffrement_ms_min          : 4.410
+  chiffrement_ms_max          : 6.075
+  debit_ops_par_s_median      : 219.897
+  memoire_max_Mo              : 32.340
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)", "courbe": "SS512", "n_feuilles": 1, "porte": "and", "politique": "1", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 323, "chiffre_abe_fichier_octets": 388, "cek_enveloppee_octets": 60, "surcout_total_octets": 448, "enveloppe_ms_median": 4.4405764999737585, "repetitions": 20, "chiffrement_ms_median": 4.547585000182153, "chiffrement_ms_min": 4.410489000292728, "chiffrement_ms_max": 6.074590000025637, "debit_ops_par_s_median": 219.8969342980824, "memoire_max_Mo": 32.34}

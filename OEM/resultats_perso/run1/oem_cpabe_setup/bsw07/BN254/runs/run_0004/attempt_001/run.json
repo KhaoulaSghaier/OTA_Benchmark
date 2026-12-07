@@ -1,0 +1,23 @@
+{
+  "start_utc": "2026-11-28T12:49:00.805+00:00",
+  "end_utc": "2026-11-28T12:49:01.365+00:00",
+  "run_id": 4,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/CPABE/Bsw07/setup.py",
+    "--courbe",
+    "BN254",
+    "--repeter",
+    "20"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 0.5604009109999879,
+  "user_s": 0.49876699999999996,
+  "sys_s": 0.012065999999999999,
+  "samples_recorded": 6,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

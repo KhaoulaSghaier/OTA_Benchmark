@@ -1,0 +1,10 @@
+TCU — vérification Ed25519 : manifeste de 100 entrées
+  etape                   : tcu_verification_signature
+  algo                    : Ed25519
+  n_entrees               : 100
+  repetitions             : 1000
+  verification_us_median  : 120.680
+  manifeste_octets        : 16385
+  signature_octets        : 64
+  resultat                : ACCEPTÉ
+RESULTAT {"etape": "tcu_verification_signature", "algo": "Ed25519", "n_entrees": 100, "repetitions": 1000, "verification_us_median": 120.68000069120899, "manifeste_octets": 16385, "signature_octets": 64, "resultat": "ACCEPTÉ"}

@@ -1,0 +1,23 @@
+{
+  "start_utc": "2026-11-28T14:10:16.945+00:00",
+  "end_utc": "2026-11-28T14:10:17.851+00:00",
+  "run_id": 1,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/CPABE/Waters11/setup.py",
+    "--courbe",
+    "BN254",
+    "--repeter",
+    "20"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 0.9054697709998436,
+  "user_s": 0.828361,
+  "sys_s": 0.032013,
+  "samples_recorded": 9,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

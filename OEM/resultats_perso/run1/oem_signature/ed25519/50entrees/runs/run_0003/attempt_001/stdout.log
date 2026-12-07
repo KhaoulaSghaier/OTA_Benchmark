@@ -1,0 +1,12 @@
+OEM — signature Ed25519 : manifeste de 50 entrées
+  etape                   : oem_signature
+  algo                    : Ed25519
+  n_entrees               : 50
+  version                 : 1
+  repetitions             : 1000
+  signature_us_median     : 47.210
+  manifeste_octets        : 8355
+  signature_octets        : 64
+  cle_publique_octets     : {'brute': 32, 'der': 44, 'pem': 113}
+  dossier                 : /home/walid/projet-s3/ota-bench/code/donnees/oem/manifestes/ed25519/50entrees
+RESULTAT {"etape": "oem_signature", "algo": "Ed25519", "n_entrees": 50, "version": 1, "repetitions": 1000, "signature_us_median": 47.21000004792586, "manifeste_octets": 8355, "signature_octets": 64, "cle_publique_octets": {"brute": 32, "der": 44, "pem": 113}, "dossier": "/home/walid/projet-s3/ota-bench/code/donnees/oem/manifestes/ed25519/50entrees"}

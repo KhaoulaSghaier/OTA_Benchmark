@@ -1,0 +1,20 @@
+OEM — chiffrement CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007) sur MNT224 : politique de 5 feuilles (and)
+  etape                       : oem_cpabe_chiffrement
+  algo                        : CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)
+  courbe                      : MNT224
+  n_feuilles                  : 5
+  porte                       : and
+  politique                   : 1 and 2 and 3 and 4 and 5
+  cek                         : aléatoire (32 octets)
+  chiffre_abe_octets          : 823
+  chiffre_abe_fichier_octets  : 996
+  cek_enveloppee_octets       : 60
+  surcout_total_octets        : 1056
+  enveloppe_ms_median         : 25.608
+  repetitions                 : 20
+  chiffrement_ms_median       : 25.351
+  chiffrement_ms_min          : 25.039
+  chiffrement_ms_max          : 27.012
+  debit_ops_par_s_median      : 39.446
+  memoire_max_Mo              : 32.610
+RESULTAT {"etape": "oem_cpabe_chiffrement", "algo": "CP-ABE BSW07 (Bethencourt-Sahai-Waters 2007)", "courbe": "MNT224", "n_feuilles": 5, "porte": "and", "politique": "1 and 2 and 3 and 4 and 5", "cek": "aléatoire (32 octets)", "chiffre_abe_octets": 823, "chiffre_abe_fichier_octets": 996, "cek_enveloppee_octets": 60, "surcout_total_octets": 1056, "enveloppe_ms_median": 25.608447499962494, "repetitions": 20, "chiffrement_ms_median": 25.35084799978904, "chiffrement_ms_min": 25.039030999778333, "chiffrement_ms_max": 27.01164800009792, "debit_ops_par_s_median": 39.44641220713097, "memoire_max_Mo": 32.61}

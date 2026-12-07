@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-28T13:16:46.488+00:00",
+  "end_utc": "2026-11-28T13:16:51.794+00:00",
+  "run_id": 5,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/OEM/CPABE/Ac17/chiffrement_cpabe.py",
+    "--courbe",
+    "BN254",
+    "--feuilles",
+    "30",
+    "--repeter",
+    "20"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 5.305677453000044,
+  "user_s": 5.254846,
+  "sys_s": 0.015996,
+  "samples_recorded": 53,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

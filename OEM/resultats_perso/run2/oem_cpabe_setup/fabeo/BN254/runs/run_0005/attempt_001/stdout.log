@@ -1,0 +1,15 @@
+Autorité — Setup CP-ABE FABEO (Riepel-Wee 2022) sur BN254
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE FABEO (Riepel-Wee 2022)
+  courbe                      : BN254
+  cle_publique_octets         : 482
+  cle_publique_fichier_octets : 528
+  cle_maitre_octets           : 32
+  cle_maitre_fichier_octets   : 49
+  repetitions                 : 20
+  setup_ms_median             : 21.301
+  setup_ms_min                : 21.028
+  setup_ms_max                : 21.504
+  debit_ops_par_s_median      : 46.946
+  memoire_max_Mo              : 27.190
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE FABEO (Riepel-Wee 2022)", "courbe": "BN254", "cle_publique_octets": 482, "cle_publique_fichier_octets": 528, "cle_maitre_octets": 32, "cle_maitre_fichier_octets": 49, "repetitions": 20, "setup_ms_median": 21.30113750035889, "setup_ms_min": 21.027963000051386, "setup_ms_max": 21.504297999854316, "debit_ops_par_s_median": 46.945849722023134, "memoire_max_Mo": 27.19}

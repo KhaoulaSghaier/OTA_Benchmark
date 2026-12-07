@@ -1,0 +1,11 @@
+TCU — vérification Merkle tree SHA-256 sur aes128 : paquet 16 MB, chunks 4 KB
+  etape                   : tcu_verification_digest
+  algo                    : Merkle tree SHA-256
+  chiffrement             : aes128
+  paquet_MB               : 16
+  chunk_KB                : 4
+  n_chunks                : 4096
+  repetitions             : 1
+  verification_ms_median  : 35.526
+  resultat                : ACCEPTÉ
+RESULTAT {"etape": "tcu_verification_digest", "algo": "Merkle tree SHA-256", "chiffrement": "aes128", "paquet_MB": 16, "chunk_KB": 4, "n_chunks": 4096, "repetitions": 1, "verification_ms_median": 35.52573300021322, "resultat": "ACCEPTÉ"}

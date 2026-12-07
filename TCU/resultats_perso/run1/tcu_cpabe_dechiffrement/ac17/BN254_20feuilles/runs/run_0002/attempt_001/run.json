@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-28T13:15:44.452+00:00",
+  "end_utc": "2026-11-28T13:15:48.414+00:00",
+  "run_id": 2,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/TCU/CPABE/Ac17/dechiffrement_cpabe.py",
+    "--courbe",
+    "BN254",
+    "--feuilles",
+    "20",
+    "--repeter",
+    "20"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 3.961540882999998,
+  "user_s": 3.9098100000000002,
+  "sys_s": 0.027984,
+  "samples_recorded": 40,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

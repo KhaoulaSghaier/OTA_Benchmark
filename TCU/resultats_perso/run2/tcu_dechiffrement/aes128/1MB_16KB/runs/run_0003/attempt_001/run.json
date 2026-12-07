@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-11-28T14:42:16.817+00:00",
+  "end_utc": "2026-11-28T14:42:16.923+00:00",
+  "run_id": 3,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/TCU/Dechiffrement/Aes128/dechiffrement.py",
+    "--paquet",
+    "1",
+    "--chunk",
+    "16",
+    "--repeter",
+    "1"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 0.10642113900030381,
+  "user_s": 0.039026,
+  "sys_s": 0.027318,
+  "samples_recorded": 1,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

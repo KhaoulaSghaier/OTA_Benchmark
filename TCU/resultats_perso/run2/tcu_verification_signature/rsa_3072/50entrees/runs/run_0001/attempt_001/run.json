@@ -1,0 +1,23 @@
+{
+  "start_utc": "2026-11-28T14:52:12.328+00:00",
+  "end_utc": "2026-11-28T14:52:12.434+00:00",
+  "run_id": 1,
+  "attempt": 1,
+  "command": [
+    "python3",
+    "/home/walid/projet-s3/ota-bench/code/TCU/Verification_signature/Rsa3072/verification_signature.py",
+    "--entrees",
+    "50",
+    "--repeter",
+    "1000"
+  ],
+  "interval_s": 0.1,
+  "exit_code": 0,
+  "wall_s": 0.10545943599936436,
+  "user_s": 0.101571,
+  "sys_s": 0.004062,
+  "samples_recorded": 1,
+  "collector_version": "1.0",
+  "boot_id": "b14e63ce-bd02-4227-b28c-cb77a8fabefb",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2"
+}

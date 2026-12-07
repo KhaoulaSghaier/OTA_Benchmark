@@ -1,0 +1,16 @@
+Autorité — Setup CP-ABE Waters11 (Waters 2011, LSSS) sur MNT224
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE Waters11 (Waters 2011, LSSS)
+  courbe                      : MNT224
+  cle_publique_octets         : 1239
+  cle_publique_fichier_octets : 1499
+  cle_maitre_octets           : 29
+  cle_maitre_fichier_octets   : 49
+  univers_attributs           : 32
+  repetitions                 : 20
+  setup_ms_median             : 21.483
+  setup_ms_min                : 21.149
+  setup_ms_max                : 21.993
+  debit_ops_par_s_median      : 46.549
+  memoire_max_Mo              : 27.210
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE Waters11 (Waters 2011, LSSS)", "courbe": "MNT224", "cle_publique_octets": 1239, "cle_publique_fichier_octets": 1499, "cle_maitre_octets": 29, "cle_maitre_fichier_octets": 49, "univers_attributs": 32, "repetitions": 20, "setup_ms_median": 21.482544499804135, "setup_ms_min": 21.148648999769648, "setup_ms_max": 21.993285000007745, "debit_ops_par_s_median": 46.549420624224354, "memoire_max_Mo": 27.21}

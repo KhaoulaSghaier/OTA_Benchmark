@@ -1,0 +1,15 @@
+Autorité — Setup CP-ABE AC17 / FAME (Agrawal-Chase 2017) sur SS512
+  etape                       : oem_cpabe_setup
+  algo                        : CP-ABE AC17 / FAME (Agrawal-Chase 2017)
+  courbe                      : SS512
+  cle_publique_octets         : 451
+  cle_publique_fichier_octets : 506
+  cle_maitre_octets           : 405
+  cle_maitre_fichier_octets   : 493
+  repetitions                 : 20
+  setup_ms_median             : 5.593
+  setup_ms_min                : 5.426
+  setup_ms_max                : 5.882
+  debit_ops_par_s_median      : 178.798
+  memoire_max_Mo              : 27.040
+RESULTAT {"etape": "oem_cpabe_setup", "algo": "CP-ABE AC17 / FAME (Agrawal-Chase 2017)", "courbe": "SS512", "cle_publique_octets": 451, "cle_publique_fichier_octets": 506, "cle_maitre_octets": 405, "cle_maitre_fichier_octets": 493, "repetitions": 20, "setup_ms_median": 5.5929009999999835, "setup_ms_min": 5.426204999821493, "setup_ms_max": 5.882079000002705, "debit_ops_par_s_median": 178.79808707502653, "memoire_max_Mo": 27.04}
