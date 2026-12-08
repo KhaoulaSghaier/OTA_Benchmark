@@ -1,0 +1,49 @@
+{
+  "date": "08/12/2026",
+  "nom_reference": "V2 complète compressée (.tar.bz2)",
+  "nouvelle_reference_octets": 61583393,
+  "ancienne_tar_octets": 357294080,
+  "nouvelle_tar_octets": 358666240,
+  "sha256_nouvelle_tar": "56666d503dc7dfea3483de777ef1134de15d2f911d4e3edd16d4ecc3f54a7e61",
+  "machine": {
+    "systeme": "Linux",
+    "cpu": 2,
+    "ram_mio": 8023.7
+  },
+  "versions": {
+    "bsdiff4": "1.4.4",
+    "xdelta3": "0.0.5"
+  },
+  "methodes": {
+    "bsdiff4": {
+      "ok": true,
+      "patch_octets": 379200,
+      "patch_pourcent_de_nouvelle_tar_bz2": 0.62,
+      "economie_pourcent_vs_tar_bz2": 99.38,
+      "creation": {
+        "duree_s": 278.75,
+        "memoire_max_mio": 5838.7
+      },
+      "application": {
+        "duree_s": 5.19,
+        "memoire_max_mio": 1223.0
+      },
+      "reconstruction_identique": true
+    },
+    "xdelta3": {
+      "ok": true,
+      "patch_octets": 1525408,
+      "patch_pourcent_de_nouvelle_tar_bz2": 2.48,
+      "economie_pourcent_vs_tar_bz2": 97.52,
+      "creation": {
+        "duree_s": 10.35,
+        "memoire_max_mio": 2892.1
+      },
+      "application": {
+        "duree_s": 0.85,
+        "memoire_max_mio": 1063.0
+      },
+      "reconstruction_identique": true
+    }
+  }
+}
