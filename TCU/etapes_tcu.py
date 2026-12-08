@@ -60,8 +60,13 @@ def verifier_signature(sig: str, n_entrees: int, version_installee: int = 0, chi
 #  Vérification du digest (chaque chunk, AVANT déchiffrement)
 # -----------------------------------------------------------------------------
 def _preuves_pour(dig: str, preuves: list) -> list:
-    """Merkle : une liste de voisins par chunk ; chaîne / liste : UNE valeur par chunk."""
-    return preuves if dig == "merkle" else [x[0] for x in preuves]
+    """Merkle (separate proofs) : une liste de voisins par chunk ; Merkle root only : aucune
+    preuve ; chaîne / liste : UNE valeur par chunk."""
+    if dig == "merkle":
+        return preuves
+    if dig == "merkle_racine":
+        return []
+    return [x[0] for x in preuves]
 
 
 def verifier_digest(dig: str, chiff: str, p: int, c: int, repeter: int = 1, racine: bytes = None,

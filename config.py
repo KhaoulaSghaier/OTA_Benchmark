@@ -14,13 +14,14 @@
 #       OEM/                      <- côté constructeur
 #         etapes_oem.py           programmes des étapes OEM (lisent/écrivent donnees/)
 #         Chiffrement/            chiffrement.py           Aes128/ Aes256/ Chacha20Poly1305/
-#         Hash/                   construction_*.py        MerkleTree/ ChaineHash/ FlatHashList/
+#         Hash/                   construction_*.py        MerkleTree/ MerkleTreeRootOnly/ ChaineHash/ FlatHashList/
 #         Signature/              manifeste.py (format commun) + <Algo>/signature.py
 #                                                          EcdsaP256/ Ed25519/ Rsa3072/
 #       TCU/                      <- côté véhicule
 #         etapes_tcu.py           programmes des étapes TCU (lisent donnees/)
 #         Dechiffrement/          dechiffrement.py         Aes128/ Aes256/ Chacha20Poly1305/
-#         Verification_hash/      verification_*.py        MerkleTree/ ChaineHash/ FlatHashList/
+#         Verification_hash/      verification_*.py        MerkleTree/ MerkleTreeRootOnly/ ChaineHash/ FlatHashList/
+#                                 (MerkleTree = separate proofs ; MerkleTreeRootOnly = racine seule)
 #         Verification_signature/ <Algo>/verification_signature.py   EcdsaP256/ Ed25519/ Rsa3072/
 #       resource_monitoring/      moniteur de ressources de David + lancer_campagnes.sh
 #       donnees/                  fichiers produits à l'exécution (ignoré par Git)
@@ -90,8 +91,10 @@ BRIQUES_CHIFFREMENT = {
 }
 
 BRIQUES_DIGEST = {
-    "merkle":   ("OEM/Hash/MerkleTree/construction_merkle.py",
+    "merkle":   ("OEM/Hash/MerkleTree/construction_merkle.py",                   # separate proofs
                  "TCU/Verification_hash/MerkleTree/verification_merkle.py"),
+    "merkle_racine": ("OEM/Hash/MerkleTreeRootOnly/construction_merkle_racine.py",   # root only
+                      "TCU/Verification_hash/MerkleTreeRootOnly/verification_merkle_racine.py"),
     "chaine":   ("OEM/Hash/ChaineHash/construction_chaine.py",
                  "TCU/Verification_hash/ChaineHash/verification_chaine.py"),
     "flat":     ("OEM/Hash/FlatHashList/construction_flat.py",
@@ -109,7 +112,8 @@ BRIQUES_SIGNATURE = {
 
 NOMS_ALGO = {  # nom court -> libellé lisible (messages et rapports)
     "aes128": "AES-128-GCM", "aes256": "AES-256-GCM", "chacha20": "ChaCha20-Poly1305",
-    "merkle": "Merkle tree SHA-256", "chaine": "Chaîne de hachage SHA-256",
+    "merkle": "Merkle tree SHA-256",
+    "merkle_racine": "Merkle tree SHA-256 (root only)", "chaine": "Chaîne de hachage SHA-256",
     "flat": "Liste plate de hachages SHA-256",
     "ecdsa_p256": "ECDSA P-256", "ed25519": "Ed25519", "rsa_3072": "RSA-3072",
 }

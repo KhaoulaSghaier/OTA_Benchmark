@@ -74,9 +74,11 @@ def chiffrer(chiff: str, p: int, c: int, repeter: int = 1) -> dict:
 # -----------------------------------------------------------------------------
 def _construire(dig: str, M, chunks):
     """-> (racine de 32 octets, une liste de valeurs de 32 octets par chunk)."""
-    if dig == "merkle":
+    if dig == "merkle":                                  # separate proofs : arbre complet + preuves
         lv = M.build_tree(chunks)
         return M.root_of(lv), M.all_proofs(lv)
+    if dig == "merkle_racine":                           # root only : racine seule, aucune preuve
+        return M.compute_root(chunks), []
     if dig == "chaine":
         ch = M.build_chaine(chunks)
         return M.root_of(ch), [[m] for m in M.maillons_diffuses(ch)]

@@ -35,7 +35,8 @@
 #                           par campagne). Sinon, plus tard : ./run_experiments.sh --graphiques
 #                           avec RESULTS_DIR=resultats/<campagne>
 #     PAQUETS="1 4 16 64"  CHUNKS="4 16 64 256"  ENTREES="10 50 100"
-#     CHIFFREMENTS="aes128 aes256 chacha20"  DIGESTS="merkle chaine flat"
+#     CHIFFREMENTS="aes128 aes256 chacha20"  DIGESTS="merkle merkle_racine chaine flat"
+#                           (merkle = separate proofs ; merkle_racine = root only)
 #     SIGNATURES="ecdsa_p256 ed25519 rsa_3072"  DIGEST_SUR=aes128
 #     REPETER=1             opérations par exécution (chiffrement, digest)
 #     REPETER_SIGNATURE=1000 signatures / vérifications par exécution (une seule dure ~0,05 ms)
@@ -49,7 +50,7 @@ RACINE="$(cd -- "$DIR/.." && pwd)"
 PY="${PYTHON:-python3}"
 ETAPES="${ETAPES:-chiffrement dechiffrement digest verification_digest signature verification_signature}"
 CHIFFREMENTS="${CHIFFREMENTS:-aes128 aes256 chacha20}"
-DIGESTS="${DIGESTS:-merkle chaine flat}"
+DIGESTS="${DIGESTS:-merkle merkle_racine chaine flat}"
 SIGNATURES="${SIGNATURES:-ecdsa_p256 ed25519 rsa_3072}"
 PAQUETS="${PAQUETS:-1 4 16 64}"
 CHUNKS="${CHUNKS:-4 16 64 256}"
@@ -63,8 +64,8 @@ RESULTATS="${RESULTATS:-$DIR/resultats}"
 DONNEES="${OTA_DONNEES:-$RACINE/donnees}"
 
 dossier_chiff() { case "$1" in aes128) echo Aes128;; aes256) echo Aes256;; chacha20) echo Chacha20Poly1305;; esac; }
-dossier_dig()   { case "$1" in merkle) echo MerkleTree;; chaine) echo ChaineHash;; flat) echo FlatHashList;; esac; }
-suffixe_dig()   { case "$1" in merkle) echo merkle;; chaine) echo chaine;; flat) echo flat;; esac; }
+dossier_dig()   { case "$1" in merkle) echo MerkleTree;; merkle_racine) echo MerkleTreeRootOnly;; chaine) echo ChaineHash;; flat) echo FlatHashList;; esac; }
+suffixe_dig()   { case "$1" in merkle) echo merkle;; merkle_racine) echo merkle_racine;; chaine) echo chaine;; flat) echo flat;; esac; }
 dossier_sig()   { case "$1" in ecdsa_p256) echo EcdsaP256;; ed25519) echo Ed25519;; rsa_3072) echo Rsa3072;; esac; }
 veut()          { [[ " $ETAPES " == *" $1 "* ]]; }
 
